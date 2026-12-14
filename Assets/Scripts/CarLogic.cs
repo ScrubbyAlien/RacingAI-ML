@@ -1,0 +1,118 @@
+using UnityEngine;
+
+public class CarLogic : MonoBehaviour
+{
+    [SerializeField] private Rigidbody rb;
+
+    [SerializeField] public float topSpeed;
+    [SerializeField] public float acceleration;
+    [SerializeField] private float baseAcceleration;
+    [SerializeField] private float slipstreamAcceleration;
+    [SerializeField] public float steeringPower;
+    [SerializeField] public float brakePower;
+    [SerializeField] public float currentSpeed;
+    [SerializeField] public bool canDrive = false;
+
+    private bool isAccelerating;
+    private bool isBraking;
+    private float turnInput;
+
+    public void SetAccelerate(bool state)
+    {
+        isAccelerating = state;
+    }
+    public void SetBrake(bool state) 
+    {
+       isBraking = state;
+    }
+
+    public void Turn(float input)
+    {
+        turnInput = input;   
+    }
+
+    private void AlignVelocityToFacing()
+    {
+        float speed = rb.linearVelocity.magnitude;
+        if (speed < 0.1f) return;
+
+        float moveDirection = Mathf.Sign(Vector3.Dot(rb.linearVelocity, transform.forward));
+        rb.linearVelocity = transform.forward * (speed * moveDirection);
+    }
+
+    private void FixedUpdate()
+    {
+        if (canDrive)
+        {
+            currentSpeed = rb.linearVelocity.magnitude;
+
+
+
+            //Acceleration
+            if (isAccelerating)
+            {
+                float normalizedSpeedOfTopSpeed = (topSpeed - currentSpeed) / topSpeed;
+                float t = Mathf.Clamp01(normalizedSpeedOfTopSpeed);
+                float accelerationPower = 1f - (1f - t) * (1f - t);
+
+                rb.AddForce(transform.forward * (accelerationPower + 0.1f) * acceleration, ForceMode.Force);
+
+                if (rb.linearVelocity.magnitude > topSpeed)
+                {
+                    rb.linearVelocity = rb.linearVelocity.normalized * topSpeed;
+                }
+            }
+
+            //Braking
+            if (isBraking)
+            {
+                rb.linearVelocity = Vector3.MoveTowards(rb.linearVelocity, Vector3.zero, brakePower * Time.fixedDeltaTime);
+            }
+
+            //Handle Steering
+            if (Mathf.Abs(turnInput) > 0.01f)
+            {
+                float turnAmount = turnInput * steeringPower * Time.fixedDeltaTime;
+                transform.Rotate(0f, turnAmount, 0f);
+                AlignVelocityToFacing();
+            }
+
+            
+        }
+
+        //Reset Input
+        isAccelerating = false;
+        isBraking = false;
+        turnInput = 0f;
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.gameObject.CompareTag("Slipstream"))
+        {
+            acceleration = slipstreamAcceleration;
+        }
+    }
+
+    private void OnTriggerExit(Collider other)
+    {
+        if (other.gameObject.CompareTag("Slipstream"))
+        {
+            acceleration = baseAcceleration;
+        }
+    }
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        if (collision.gameObject.CompareTag("Barrier"))
+        {
+            rb.linearVelocity = rb.linearVelocity * 0.7f;
+        }
+
+        if (collision.gameObject.CompareTag("Car"))
+        {
+            rb.linearVelocity = rb.linearVelocity * 0.9f;
+        }
+    }
+
+}
