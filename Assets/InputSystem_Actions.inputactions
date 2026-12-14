@@ -1066,6 +1066,17 @@
                     "isPartOfComposite": false
                 },
                 {
+                    "name": "",
+                    "id": "a38157b4-eb19-4de6-bd9a-1b0138c945c7",
+                    "path": "<Keyboard>/s",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Brake",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
                     "name": "1D Axis",
                     "id": "4df645eb-c5c6-4592-aeb7-5de0f446ca61",
                     "path": "1DAxis",

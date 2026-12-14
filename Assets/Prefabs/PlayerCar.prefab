@@ -72,6 +72,8 @@ MonoBehaviour:
   baseAcceleration: 100
   slipstreamAcceleration: 110
   steeringPower: 80
+  handling: 3
+  damping: 3
   brakePower: 15
   currentSpeed: 0
   canDrive: 0

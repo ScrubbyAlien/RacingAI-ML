@@ -196,6 +196,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PlayerCar
       objectReference: {fileID: 0}
+    - target: {fileID: 1003549356945620842, guid: 7d07e7434bc3efb4c8963b1318a1c486, type: 3}
+      propertyPath: m_Constraints
+      value: 80
+      objectReference: {fileID: 0}
     - target: {fileID: 5921710921974586350, guid: 7d07e7434bc3efb4c8963b1318a1c486, type: 3}
       propertyPath: m_LocalPosition.x
       value: 287.40616
@@ -238,6 +242,18 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7446464990974525798, guid: 7d07e7434bc3efb4c8963b1318a1c486, type: 3}
       propertyPath: canDrive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7446464990974525798, guid: 7d07e7434bc3efb4c8963b1318a1c486, type: 3}
+      propertyPath: friction
+      value: 0.95
+      objectReference: {fileID: 0}
+    - target: {fileID: 7446464990974525798, guid: 7d07e7434bc3efb4c8963b1318a1c486, type: 3}
+      propertyPath: frictionFactor
+      value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 7446464990974525798, guid: 7d07e7434bc3efb4c8963b1318a1c486, type: 3}
+      propertyPath: maxAngularVelocity
       value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []

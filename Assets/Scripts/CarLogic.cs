@@ -9,6 +9,8 @@ public class CarLogic : MonoBehaviour
     [SerializeField] private float baseAcceleration;
     [SerializeField] private float slipstreamAcceleration;
     [SerializeField] public float steeringPower;
+    [SerializeField] public float handling;
+    [SerializeField] public float damping;
     [SerializeField] public float brakePower;
     [SerializeField] public float currentSpeed;
     [SerializeField] public bool canDrive = false;
@@ -16,6 +18,7 @@ public class CarLogic : MonoBehaviour
     private bool isAccelerating;
     private bool isBraking;
     private float turnInput;
+    private float turnStrength;
 
     public void SetAccelerate(bool state)
     {
@@ -28,7 +31,14 @@ public class CarLogic : MonoBehaviour
 
     public void Turn(float input)
     {
-        turnInput = input;   
+        turnInput = input; 
+        if (Mathf.Abs(turnInput) > 0.01f) {
+            turnStrength += turnInput * Time.fixedDeltaTime * handling;
+            turnStrength = Mathf.Clamp(turnStrength,-1, 1);
+        }
+        else {
+            turnStrength *= (1 - damping * Time.deltaTime);
+        }
     }
 
     private void AlignVelocityToFacing()
@@ -70,14 +80,15 @@ public class CarLogic : MonoBehaviour
             }
 
             //Handle Steering
-            if (Mathf.Abs(turnInput) > 0.01f)
-            {
-                float turnAmount = turnInput * steeringPower * Time.fixedDeltaTime;
+            if (Mathf.Abs(turnStrength) > 0.01f) {
+                float turnAmount = turnStrength * steeringPower * Time.fixedDeltaTime;
                 transform.Rotate(0f, turnAmount, 0f);
                 AlignVelocityToFacing();
+
             }
 
-            
+
+
         }
 
         //Reset Input
