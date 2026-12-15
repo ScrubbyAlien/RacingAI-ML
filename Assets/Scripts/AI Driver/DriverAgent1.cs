@@ -61,4 +61,21 @@ public class DriverAgent1 : Agent
         }
 
     }
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        if (collision.gameObject.CompareTag("Barrier"))
+        {
+            AddReward(-100);
+        }
+        else if (collision.gameObject.CompareTag("Car"))
+        {
+            AddReward(-1);
+        }
+    }
+
+    private void FixedUpdate()
+    {
+        AddReward(car.currentSpeed * 0.01f);
+    }
 }
