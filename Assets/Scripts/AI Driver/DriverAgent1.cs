@@ -67,6 +67,8 @@ public class DriverAgent1 : Agent
         if (collision.gameObject.CompareTag("Barrier"))
         {
             AddReward(-100);
+
+            EndEpisode();
         }
         else if (collision.gameObject.CompareTag("Car"))
         {
