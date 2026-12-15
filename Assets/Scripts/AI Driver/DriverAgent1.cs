@@ -6,10 +6,13 @@ using UnityEngine.InputSystem;
 
 public class DriverAgent1 : Agent
 {
+    [SerializeField] private Corners corners;
     [SerializeField] CarLogic car;
     [SerializeField] Rigidbody rb;
-    private Vector3 upcommingCornerPos;
-    private Vector3 followingCornerPos;
+    public int upcomingCornerIndex;
+    private int followingCornerIndex => (upcomingCornerIndex + 1) % corners.cornerPoints.Length; 
+    private Vector3 upcommingCornerPos => corners.cornerPoints[upcomingCornerIndex];
+    private Vector3 followingCornerPos => corners.cornerPoints[followingCornerIndex];
 
     //Inputs here
     public override void CollectObservations(VectorSensor sensor)
@@ -28,8 +31,6 @@ public class DriverAgent1 : Agent
     {
        rb.linearVelocity = Vector3.zero;
        rb.angularVelocity = Vector3.zero;
-
-       
     }
 
     //Outputs here
@@ -77,5 +78,9 @@ public class DriverAgent1 : Agent
     private void FixedUpdate()
     {
         AddReward(car.currentSpeed * 0.01f);
+        if (corners.PositionInCornerRadius(transform.position, upcomingCornerIndex)) {
+            upcomingCornerIndex++;
+            Debug.Log($"Next corner {upcomingCornerIndex}");
+        }
     }
 }
