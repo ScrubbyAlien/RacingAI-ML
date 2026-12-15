@@ -6,6 +6,9 @@ TagManager:
   tags:
   - Car
   - Slipstream
+  - Goal
+  - Barrier
+  - Road
   layers:
   - Default
   - TransparentFX
@@ -14,7 +17,7 @@ TagManager:
   - Water
   - UI
   - Car
-  - 
+  - Barrier
   - 
   - 
   - 
