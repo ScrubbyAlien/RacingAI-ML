@@ -45,11 +45,12 @@ public class DriverAgent1 : Agent
         sensor.AddObservation(localVelocity);
 
         //Add corner logic
+        
         Vector3 localUpcomingCorner = transform.InverseTransformPoint(upcommingCornerPos);
         Vector3 localFollowingCorner = transform.InverseTransformPoint(followingCornerPos);
 
-        sensor.AddObservation(upcommingCornerPos - transform.position);
-        sensor.AddObservation(followingCornerPos - transform.position);
+        sensor.AddObservation(localUpcomingCorner);
+        sensor.AddObservation(localFollowingCorner);
 
     }
 
@@ -66,23 +67,26 @@ public class DriverAgent1 : Agent
         }
         int accelerate = actions.DiscreteActions[0];
         int brake = actions.DiscreteActions[1];
-        float turn = actions.ContinuousActions[0];
+        int turn = actions.DiscreteActions[2];
+        
 
-        Debug.Log($"turn: {turn}");
+        //Debug.Log($"turn: {turn}");
 
         car.SetAccelerate(accelerate > 0);
         car.SetBrake(brake > 0);
 
-        if (turn > 0.3f) {
-            car.Turn(1);
-        }
-        else if (turn < -0.3f) {
+        if(turn == 0)
+        {
             car.Turn(-1);
         }
-        else {
+        else if(turn == 1)
+        {
             car.Turn(0);
         }
-
+        else if(turn == 2)
+        {
+            car.Turn(1);
+        }
     }
 
     public override void Heuristic(in ActionBuffers actionsOut) {
@@ -90,9 +94,21 @@ public class DriverAgent1 : Agent
             ActionSegment<int> discrete = actionsOut.DiscreteActions;
             discrete[0] = accelerate.IsPressed() ? 1 : 0;
             discrete[1] = brake.IsPressed() ? 1 : 0;
+            float turnValue = turn.ReadValue<float>();
 
-            ActionSegment<float> continuous = actionsOut.ContinuousActions;
-            continuous[0] = turn.ReadValue<float>();
+            if(turnValue > 0.1)
+            {
+                discrete[2] = 2;
+            }
+            else if(turnValue < -0.1)
+            {
+                discrete[2] = 0;
+            }
+            else
+            {
+                discrete[2] = 1;
+            }
+
         }
     }
 
@@ -126,7 +142,7 @@ public class DriverAgent1 : Agent
         GiveReward(progress, 0.01f, logRewards, "progress");
         
         // no speed reward because progress is more representative of desirable behaviour
-        GiveReward(car.currentSpeed, 0.0001f, logRewards, "speed"); 
+        GiveReward(car.currentSpeed, 0.001f, logRewards, "speed"); 
     }
 
     private void GiveReward(float raw, float modifier = 1f, bool log = false, string name = "") {
