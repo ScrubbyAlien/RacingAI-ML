@@ -95,7 +95,7 @@ public class DriverAgent1 : Agent
 
     private void OnCollisionEnter(Collision collision) {
         if (collision.gameObject.CompareTag("Barrier")) {
-            AddReward(-100);
+            AddReward(-1);
 
             EndEpisode();
         }
