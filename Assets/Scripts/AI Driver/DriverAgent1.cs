@@ -40,13 +40,16 @@ public class DriverAgent1 : Agent
     }
 
     //Inputs here
-    public override void CollectObservations(VectorSensor sensor) {
-        float speed = car.currentSpeed;
-        sensor.AddObservation(rb.linearVelocity);
+    public override void CollectObservations(VectorSensor sensor) {;
+        Vector3 localVelocity = transform.InverseTransformDirection(rb.linearVelocity);
+        sensor.AddObservation(localVelocity);
 
         //Add corner logic
-        sensor.AddObservation(upcommingCornerPos);
-        sensor.AddObservation(followingCornerPos);
+        Vector3 localUpcomingCorner = transform.InverseTransformPoint(upcommingCornerPos);
+        Vector3 localFollowingCorner = transform.InverseTransformPoint(followingCornerPos);
+
+        sensor.AddObservation(upcommingCornerPos - transform.position);
+        sensor.AddObservation(followingCornerPos - transform.position);
 
     }
 
@@ -97,7 +100,6 @@ public class DriverAgent1 : Agent
         if (collision.gameObject.CompareTag("Barrier")) {
             AddReward(-1);
 
-            EndEpisode();
         }
         else if (collision.gameObject.CompareTag("Car")) {
             AddReward(-1);
@@ -108,12 +110,14 @@ public class DriverAgent1 : Agent
         if (corners.PositionInCornerRadius(transform.position, upcomingCornerIndex)) {
             upcomingCornerIndex = (upcomingCornerIndex + 1) % corners.cornerPoints.Length;
             //Debug.Log($"Next corner {upcomingCornerIndex}");
+            previousDistanceToCorner = DistanceToNextCorner();
         }
         
         GiveRewards();
     }
 
     private float DistanceToNextCorner() => (upcommingCornerPos - transform.position).magnitude;
+
 
     private void GiveRewards() {
         float distanceToCorner = DistanceToNextCorner();
