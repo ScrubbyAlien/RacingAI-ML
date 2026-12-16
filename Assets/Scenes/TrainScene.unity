@@ -294,6 +294,87 @@ Transform:
   - {fileID: 900297033022905236}
   m_Father: {fileID: 1181918486}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &132232826
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 132232827}
+  - component: {fileID: 132232828}
+  m_Layer: 0
+  m_Name: SpawnPoints
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &132232827
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 132232826}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1946677570}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &132232828
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 132232826}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 992482dbd3ca82a48a4bbb45c5c2beac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpawnPoints
+  spawnPoints:
+  - pos1: {x: 1.9934812, y: 0, z: -49.936543}
+    pos2: {x: 8.601479, y: 0, z: 57.019882}
+    cornerID: 0
+    angle: 0
+  - pos1: {x: 15.949754, y: 0, z: 60.721004}
+    pos2: {x: 148.86635, y: 0, z: 69.044624}
+    cornerID: 1
+    angle: 90
+  - pos1: {x: 300.00284, y: 0, z: 56.98527}
+    pos2: {x: 307.89053, y: 0, z: -35.891163}
+    cornerID: 4
+    angle: 180
+  - pos1: {x: 300.80527, y: 0, z: -169.64899}
+    pos2: {x: 307.43408, y: 0, z: -307.08728}
+    cornerID: 4
+    angle: 180
+  - pos1: {x: 20.127934, y: 0, z: -99.75304}
+    pos2: {x: 98.3918, y: 0, z: -105.44374}
+    cornerID: 9
+    angle: 270
+  - pos1: {x: 1.4640032, y: 0, z: -214.34052}
+    pos2: {x: 8.08486, y: 0, z: -109.61144}
+    cornerID: 10
+    angle: 180
+  - pos1: {x: -41.392998, y: 0, z: -224.62408}
+    pos2: {x: -47.93163, y: 0, z: -155.71739}
+    cornerID: 11
+    angle: 0
+  - pos1: {x: -230.15015, y: 0, z: -138.26761}
+    pos2: {x: -54.331985, y: 0, z: -145.13705}
+    cornerID: 12
+    angle: 270
+  - pos1: {x: -133.13489, y: 0, z: 115.86627}
+    pos2: {x: -126.291954, y: 0, z: -47.872242}
+    cornerID: 17
+    angle: 180
 --- !u!1001 &133282942
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -856,11 +937,61 @@ PrefabInstance:
       propertyPath: corners
       value: 
       objectReference: {fileID: 1946677571}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 1106047311703983396, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
+--- !u!1 &1561953189
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1561953190}
+  - component: {fileID: 1561953191}
+  m_Layer: 0
+  m_Name: TrainHandler
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1561953190
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1561953189}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -47.07475, y: 0.02272, z: -87.95787}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1946677570}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1561953191
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1561953189}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 735bc3b28484c4e418b66e71cb65c47f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TrainHandler
+  AICarPrefab: {fileID: 7133948608530377, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
+  nrOfCars: 1
+  spawnPoints: {fileID: 132232828}
+  corners: {fileID: 1946677571}
+  trainLenght: 1
 --- !u!1 &1946677569
 GameObject:
   m_ObjectHideFlags: 0
@@ -891,6 +1022,8 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 1561953190}
+  - {fileID: 132232827}
   - {fileID: 701360933}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -930,7 +1063,7 @@ MonoBehaviour:
   - {x: -39.24374, y: 0, z: -31.086973}
   - {x: -33.658516, y: 0, z: -56.061188}
   - {x: 0.296669, y: 0, z: -61.103275}
-  cornerCheckRadius: 9.65
+  cornerCheckRadius: 7
 --- !u!1001 &1993119211
 PrefabInstance:
   m_ObjectHideFlags: 0

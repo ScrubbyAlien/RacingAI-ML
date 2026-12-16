@@ -18,8 +18,8 @@ public class DriverAgent1 : Agent
     InputAction brake;
     InputAction turn;
     
-    [SerializeField]
-    private Corners corners;
+    
+    public Corners corners;
     [SerializeField]
     CarLogic car;
     [SerializeField]
