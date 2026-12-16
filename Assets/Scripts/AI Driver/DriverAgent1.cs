@@ -11,6 +11,8 @@ public class DriverAgent1 : Agent
     [SerializeField]
     private bool manualControl;
     [SerializeField]
+    private bool logRewards;
+    [SerializeField]
     private Camera carCamera;
     InputAction accelerate;
     InputAction brake;
@@ -118,8 +120,8 @@ public class DriverAgent1 : Agent
         float progress = previousDistanceToCorner - distanceToCorner;
         previousDistanceToCorner = distanceToCorner;
         
-        GiveReward(progress, 0.01f, manualControl, "progress");
-        GiveReward(car.currentSpeed, 0.0001f, manualControl, "speed"); 
+        GiveReward(progress, 0.01f, logRewards, "progress");
+        GiveReward(car.currentSpeed, 0.0001f, logRewards, "speed"); 
     }
 
     private void GiveReward(float raw, float modifier = 1f, bool log = false, string name = "") {

@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class CarLogic : MonoBehaviour
@@ -14,6 +15,11 @@ public class CarLogic : MonoBehaviour
     [SerializeField] public float brakePower;
     [SerializeField] public float currentSpeed;
     [SerializeField] public bool canDrive = false;
+
+    [Header("Animations")]
+    [SerializeField, Range(0f, 90f)] private float maxWheelRotation;
+    [SerializeField] private Transform leftWheel;
+    [SerializeField] private Transform rightWheel;
 
     private bool isAccelerating;
     private bool isBraking;
@@ -36,8 +42,11 @@ public class CarLogic : MonoBehaviour
             turnStrength += turnInput * Time.fixedDeltaTime * handling;
             turnStrength = Mathf.Clamp(turnStrength,-1, 1);
         }
-        else {
+        else if (Mathf.Abs(turnStrength) > 0.001f) {
             turnStrength *= (1 - damping * Time.deltaTime);
+        }
+        else {
+            turnStrength = 0;
         }
     }
 
@@ -48,6 +57,12 @@ public class CarLogic : MonoBehaviour
 
         float moveDirection = Mathf.Sign(Vector3.Dot(rb.linearVelocity, transform.forward));
         rb.linearVelocity = transform.forward * (speed * moveDirection);
+    }
+
+    private void Update() {
+        Quaternion wheelRotation = Quaternion.Euler(0f, turnStrength * maxWheelRotation, 0f);
+        leftWheel.localRotation = wheelRotation;
+        rightWheel.localRotation = wheelRotation;
     }
 
     private void FixedUpdate()

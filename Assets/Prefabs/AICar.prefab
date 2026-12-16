@@ -64,6 +64,9 @@ MonoBehaviour:
   brakePower: 15
   currentSpeed: 0
   canDrive: 1
+  maxWheelRotation: 30
+  leftWheel: {fileID: 3550085804503885798}
+  rightWheel: {fileID: 6571576356141501702}
 --- !u!65 &3767647483657044003
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -160,6 +163,7 @@ MonoBehaviour:
   hasUpgradedFromAgentParameters: 1
   MaxStep: 500000
   manualControl: 1
+  logRewards: 0
   carCamera: {fileID: 1697911576130228488}
   corners: {fileID: 0}
   car: {fileID: 7446464990974525798}
@@ -727,5 +731,15 @@ PrefabInstance:
 --- !u!4 &2385674821213709427 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 27ae8124bf472b142a7e1061febb99d8, type: 3}
+  m_PrefabInstance: {fileID: 2779046293772960664}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &3550085804503885798 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -7505996602861394818, guid: 27ae8124bf472b142a7e1061febb99d8, type: 3}
+  m_PrefabInstance: {fileID: 2779046293772960664}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &6571576356141501702 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -170070253108228450, guid: 27ae8124bf472b142a7e1061febb99d8, type: 3}
   m_PrefabInstance: {fileID: 2779046293772960664}
   m_PrefabAsset: {fileID: 0}
