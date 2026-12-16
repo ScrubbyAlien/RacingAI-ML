@@ -4,69 +4,29 @@ using UnityEngine;
 
 public class TrainHandler : MonoBehaviour
 {
-    [SerializeField] private GameObject AICarPrefab;
+    [SerializeField] private List<DriverAgent1> AICars;
     [SerializeField] private int nrOfCars = 8;
     [SerializeField] private SpawnPoints spawnPoints;
     [SerializeField] private Corners corners;
-    private List<DriverAgent1> agents;
+    //private List<DriverAgent1> agents;
     float timer;
     [SerializeField] private int trainLenght = 120;
 
     private void Start()
     {
-        SetUpCars();
-    }
-
-    private void SetUpCars()
-    {
-        agents = new List<DriverAgent1>();
-
-        int spawnPointIndex = spawnPoints.GetSpawnPoint();
-
-
-        for (int i = 0; i < nrOfCars; i++)
-        {
-            GameObject car = Instantiate(AICarPrefab, spawnPoints.spawnPoints[spawnPointIndex].pos1, Quaternion.Euler(0, spawnPoints.spawnPoints[spawnPointIndex].angle, 0));
-
-            DriverAgent1 agent = car.GetComponent<DriverAgent1>();
-            agent.corners = corners;
-            agent.upcomingCornerIndex = spawnPoints.spawnPoints[spawnPointIndex].cornerID;
-            agents.Add(agent);
-
-        }
-
         timer = trainLenght;
     }
-
-
-    private void ResetetCars()
+ 
+    private void ResetCars()
     {
-        foreach (DriverAgent1 agent in agents)
-        {
-            agent.EpisodeInterrupted();
-            Destroy(agent.gameObject);
-        }
-
-        agents = new List<DriverAgent1>();
-
         int spawnPointIndex = spawnPoints.GetSpawnPoint();
-
         
-        for(int i = 0; i < nrOfCars; i++)
+        foreach(DriverAgent1 car  in AICars)
         {
-            GameObject car = Instantiate(AICarPrefab, spawnPoints.spawnPoints[spawnPointIndex].pos1, Quaternion.Euler(0, spawnPoints.spawnPoints[spawnPointIndex].angle, 0));
+            car.rb.Move(spawnPoints.spawnPoints[spawnPointIndex].pos1, Quaternion.Euler(0, spawnPoints.spawnPoints[spawnPointIndex].angle, 0));
 
-            DriverAgent1 agent = car.GetComponent<DriverAgent1>();
-            agent.corners = corners;
-            agent.upcomingCornerIndex = spawnPoints.spawnPoints[spawnPointIndex].cornerID;
-            agents.Add(agent);
-           
+            car.upcomingCornerIndex = spawnPoints.spawnPoints[spawnPointIndex].cornerID;
         }
-    }
-
-    private void FixedUpdate()
-    {
-        
     }
 
     private void Update()
@@ -74,7 +34,7 @@ public class TrainHandler : MonoBehaviour
         timer -= Time.deltaTime;
         if (timer <= 0)
         {
-            ResetetCars();
+            ResetCars();
 
             timer = trainLenght;
         }

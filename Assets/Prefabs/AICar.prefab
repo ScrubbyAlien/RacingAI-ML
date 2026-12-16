@@ -162,7 +162,7 @@ MonoBehaviour:
     maxStep: 0
   hasUpgradedFromAgentParameters: 1
   MaxStep: 500000
-  manualControl: 1
+  manualControl: 0
   logRewards: 0
   carCamera: {fileID: 1697911576130228488}
   corners: {fileID: 0}

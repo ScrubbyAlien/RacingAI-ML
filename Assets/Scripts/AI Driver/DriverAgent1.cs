@@ -22,8 +22,7 @@ public class DriverAgent1 : Agent
     public Corners corners;
     [SerializeField]
     CarLogic car;
-    [SerializeField]
-    Rigidbody rb;
+    public Rigidbody rb;
     public int upcomingCornerIndex;
     private int followingCornerIndex => (upcomingCornerIndex + 1) % corners.cornerPoints.Length;
     private Vector3 upcommingCornerPos => corners.cornerPoints[upcomingCornerIndex];
@@ -43,7 +42,7 @@ public class DriverAgent1 : Agent
     //Inputs here
     public override void CollectObservations(VectorSensor sensor) {
         float speed = car.currentSpeed;
-        sensor.AddObservation(speed);
+        sensor.AddObservation(rb.linearVelocity);
 
         //Add corner logic
         sensor.AddObservation(upcommingCornerPos);
@@ -62,10 +61,11 @@ public class DriverAgent1 : Agent
         if (!car.canDrive) {
             return;
         }
-
         int accelerate = actions.DiscreteActions[0];
         int brake = actions.DiscreteActions[1];
         float turn = actions.ContinuousActions[0];
+
+        Debug.Log($"turn: {turn}");
 
         car.SetAccelerate(accelerate > 0);
         car.SetBrake(brake > 0);
@@ -107,7 +107,7 @@ public class DriverAgent1 : Agent
     private void FixedUpdate() {
         if (corners.PositionInCornerRadius(transform.position, upcomingCornerIndex)) {
             upcomingCornerIndex = (upcomingCornerIndex + 1) % corners.cornerPoints.Length;
-            // Debug.Log($"Next corner {upcomingCornerIndex}");
+            //Debug.Log($"Next corner {upcomingCornerIndex}");
         }
         
         GiveRewards();
@@ -119,11 +119,10 @@ public class DriverAgent1 : Agent
         float distanceToCorner = DistanceToNextCorner();
         float progress = previousDistanceToCorner - distanceToCorner;
         previousDistanceToCorner = distanceToCorner;
-        
         GiveReward(progress, 0.01f, logRewards, "progress");
         
         // no speed reward because progress is more representative of desirable behaviour
-        // GiveReward(car.currentSpeed, 0.0001f, logRewards, "speed"); 
+        GiveReward(car.currentSpeed, 0.0001f, logRewards, "speed"); 
     }
 
     private void GiveReward(float raw, float modifier = 1f, bool log = false, string name = "") {
