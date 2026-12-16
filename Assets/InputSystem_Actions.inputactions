@@ -1015,7 +1015,7 @@
                     "initialStateCheck": false
                 },
                 {
-                    "name": "Move",
+                    "name": "Turn",
                     "type": "Value",
                     "id": "812b4e02-6fdb-4f23-aa3d-c911dbc3645a",
                     "expectedControlType": "Axis",
@@ -1083,7 +1083,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "Move",
+                    "action": "Turn",
                     "isComposite": true,
                     "isPartOfComposite": false
                 },
@@ -1094,7 +1094,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "Move",
+                    "action": "Turn",
                     "isComposite": false,
                     "isPartOfComposite": true
                 },
@@ -1105,7 +1105,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "Move",
+                    "action": "Turn",
                     "isComposite": false,
                     "isPartOfComposite": true
                 },
