@@ -121,7 +121,9 @@ public class DriverAgent1 : Agent
         previousDistanceToCorner = distanceToCorner;
         
         GiveReward(progress, 0.01f, logRewards, "progress");
-        GiveReward(car.currentSpeed, 0.0001f, logRewards, "speed"); 
+        
+        // no speed reward because progress is more representative of desirable behaviour
+        // GiveReward(car.currentSpeed, 0.0001f, logRewards, "speed"); 
     }
 
     private void GiveReward(float raw, float modifier = 1f, bool log = false, string name = "") {
