@@ -28,11 +28,13 @@ public class DriverAgent1 : Agent
     private Vector3 upcommingCornerPos => corners.cornerPoints[upcomingCornerIndex];
     private Vector3 followingCornerPos => corners.cornerPoints[followingCornerIndex];
     private Vector3 previousCornerPosition => corners.cornerPoints[previousCornerIndex];
+    private bool takingCorner;
 
     private float distanceToNextCorner => (upcommingCornerPos - transform.position).magnitude;
     private float previousDistanceToCorner;
     private bool passedThroughPreviousCorner;
     private bool scrubbingWall;
+    private int passedCornersWithoutMistake;
 
     private void Start() {
         previousDistanceToCorner = distanceToNextCorner;
@@ -117,6 +119,7 @@ public class DriverAgent1 : Agent
     private void OnCollisionEnter(Collision collision) {
         if (collision.gameObject.CompareTag("Barrier")) {
             GiveRewardConstant(-1, logRewards, "collide wall");
+            passedCornersWithoutMistake = 0;
 
         }
         else if (collision.gameObject.CompareTag("Car")) {
@@ -127,19 +130,33 @@ public class DriverAgent1 : Agent
     private void OnCollisionStay(Collision collision) {
         if (collision.gameObject.CompareTag("Barrier")) {
             scrubbingWall = true;
+            passedCornersWithoutMistake = 0;
         }
     }
 
     private void FixedUpdate() {
-        if (corners.PositionInCornerRadius(transform.position, upcomingCornerIndex)) {
+        if (!takingCorner && corners.PositionInCornerRadius(transform.position, upcomingCornerIndex)) {
             upcomingCornerIndex = followingCornerIndex;
             previousDistanceToCorner = distanceToNextCorner;
-        } else if (corners.PositionInCornerRadius(transform.position, previousCornerIndex)) {
+            passedCornersWithoutMistake++;
+            // GiveRewardDynamic(passedCornersWithoutMistake, 0.1f, logRewards, "consistency");
+            takingCorner = true;
+        }
+        else if (!takingCorner && corners.PositionInCornerRadius(transform.position, previousCornerIndex)) {
             upcomingCornerIndex = previousCornerIndex;
             previousDistanceToCorner = distanceToNextCorner;
             passedThroughPreviousCorner = true;
+            passedCornersWithoutMistake = 0;
+            takingCorner = true;
         }
+        else if (takingCorner && 
+                 !corners.PositionInCornerRadius(transform.position, previousCornerIndex) && 
+                 !corners.PositionInCornerRadius(transform.position, upcomingCornerIndex)) 
+        {
+            takingCorner = false;
+        } 
         
+        Debug.Log(passedCornersWithoutMistake);
         GiveRewards();
     }
 
@@ -151,7 +168,6 @@ public class DriverAgent1 : Agent
         previousDistanceToCorner = distanceToCorner;
         GiveRewardDynamic(progress, 0.01f, logRewards, "progress");
         GiveRewardDynamic(car.currentSpeed, 0.001f, logRewards, "speed"); 
-        
 
         if (passedThroughPreviousCorner) {
             GiveRewardConstant(-1, logRewards, "wrong way");
