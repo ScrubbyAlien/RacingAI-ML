@@ -1,0 +1,65 @@
+{
+    "DriverAgent": {
+        "checkpoints": [
+            {
+                "steps": 3499996,
+                "file_path": "results\\dAIvd2\\DriverAgent\\DriverAgent-3499996.onnx",
+                "reward": null,
+                "creation_time": 1797535192.6017318,
+                "auxillary_file_paths": [
+                    "results\\dAIvd2\\DriverAgent\\DriverAgent-3499996.pt"
+                ]
+            },
+            {
+                "steps": 3999911,
+                "file_path": "results\\dAIvd2\\DriverAgent\\DriverAgent-3999911.onnx",
+                "reward": 57.058645725250244,
+                "creation_time": 1797535781.2403252,
+                "auxillary_file_paths": [
+                    "results\\dAIvd2\\DriverAgent\\DriverAgent-3999911.pt"
+                ]
+            },
+            {
+                "steps": 4499840,
+                "file_path": "results\\dAIvd2\\DriverAgent\\DriverAgent-4499840.onnx",
+                "reward": 42.31116986274719,
+                "creation_time": 1797536368.8368235,
+                "auxillary_file_paths": [
+                    "results\\dAIvd2\\DriverAgent\\DriverAgent-4499840.pt"
+                ]
+            },
+            {
+                "steps": 4999920,
+                "file_path": "results\\dAIvd2\\DriverAgent\\DriverAgent-4999920.onnx",
+                "reward": null,
+                "creation_time": 1797536969.8424308,
+                "auxillary_file_paths": [
+                    "results\\dAIvd2\\DriverAgent\\DriverAgent-4999920.pt"
+                ]
+            },
+            {
+                "steps": 5000688,
+                "file_path": "results\\dAIvd2\\DriverAgent\\DriverAgent-5000688.onnx",
+                "reward": null,
+                "creation_time": 1797536969.9897199,
+                "auxillary_file_paths": [
+                    "results\\dAIvd2\\DriverAgent\\DriverAgent-5000688.pt"
+                ]
+            }
+        ],
+        "final_checkpoint": {
+            "steps": 5000688,
+            "file_path": "results\\dAIvd2\\DriverAgent.onnx",
+            "reward": null,
+            "creation_time": 1797536969.9897199,
+            "auxillary_file_paths": [
+                "results\\dAIvd2\\DriverAgent\\DriverAgent-5000688.pt"
+            ]
+        }
+    },
+    "metadata": {
+        "stats_format_version": "0.3.0",
+        "mlagents_version": "1.1.0",
+        "torch_version": "2.2.2+cu121"
+    }
+}

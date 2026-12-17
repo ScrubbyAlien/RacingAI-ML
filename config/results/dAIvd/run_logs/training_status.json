@@ -1,0 +1,56 @@
+{
+    "DriverAgent": {
+        "checkpoints": [
+            {
+                "steps": 499809,
+                "file_path": "results\\dAIvd\\DriverAgent\\DriverAgent-499809.onnx",
+                "reward": null,
+                "creation_time": 1797528673.2068038,
+                "auxillary_file_paths": [
+                    "results\\dAIvd\\DriverAgent\\DriverAgent-499809.pt"
+                ]
+            },
+            {
+                "steps": 999838,
+                "file_path": "results\\dAIvd\\DriverAgent\\DriverAgent-999838.onnx",
+                "reward": 8.33502459526062,
+                "creation_time": 1797529299.9932833,
+                "auxillary_file_paths": [
+                    "results\\dAIvd\\DriverAgent\\DriverAgent-999838.pt"
+                ]
+            },
+            {
+                "steps": 1499917,
+                "file_path": "results\\dAIvd\\DriverAgent\\DriverAgent-1499917.onnx",
+                "reward": null,
+                "creation_time": 1797529910.3783062,
+                "auxillary_file_paths": [
+                    "results\\dAIvd\\DriverAgent\\DriverAgent-1499917.pt"
+                ]
+            },
+            {
+                "steps": 1914142,
+                "file_path": "results\\dAIvd\\DriverAgent\\DriverAgent-1914142.onnx",
+                "reward": null,
+                "creation_time": 1797530458.5622892,
+                "auxillary_file_paths": [
+                    "results\\dAIvd\\DriverAgent\\DriverAgent-1914142.pt"
+                ]
+            }
+        ],
+        "final_checkpoint": {
+            "steps": 1914142,
+            "file_path": "results\\dAIvd\\DriverAgent.onnx",
+            "reward": null,
+            "creation_time": 1797530458.5622892,
+            "auxillary_file_paths": [
+                "results\\dAIvd\\DriverAgent\\DriverAgent-1914142.pt"
+            ]
+        }
+    },
+    "metadata": {
+        "stats_format_version": "0.3.0",
+        "mlagents_version": "1.1.0",
+        "torch_version": "2.2.2+cu121"
+    }
+}
