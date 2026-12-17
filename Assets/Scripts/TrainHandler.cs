@@ -29,6 +29,8 @@ public class TrainHandler : MonoBehaviour
 
             AICars[i].upcomingCornerIndex = spawnPoints.spawnPoints[spawnPointIndex].cornerID;
 
+            AICars[i].car.turnStrength = 0;
+
             AICars[i].EpisodeInterrupted();
         }
     }

@@ -24,7 +24,7 @@ public class CarLogic : MonoBehaviour
     private bool isAccelerating;
     private bool isBraking;
     private float turnInput;
-    private float turnStrength;
+    public float turnStrength;
 
     public void SetAccelerate(bool state)
     {
