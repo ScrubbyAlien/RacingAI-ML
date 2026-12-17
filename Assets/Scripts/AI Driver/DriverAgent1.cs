@@ -25,13 +25,17 @@ public class DriverAgent1 : Agent
     public Rigidbody rb;
     public int upcomingCornerIndex;
     private int followingCornerIndex => (upcomingCornerIndex + 1) % corners.cornerPoints.Length;
+    private int previousCornerIndex => (upcomingCornerIndex - 1) % corners.cornerPoints.Length;
     private Vector3 upcommingCornerPos => corners.cornerPoints[upcomingCornerIndex];
     private Vector3 followingCornerPos => corners.cornerPoints[followingCornerIndex];
+    private Vector3 previousCornerPosition => corners.cornerPoints[previousCornerIndex];
 
+    private float distanceToNextCorner => (upcommingCornerPos - transform.position).magnitude;
     private float previousDistanceToCorner;
+    private bool passedThroughPreviousCorner;
 
     private void Start() {
-        previousDistanceToCorner = DistanceToNextCorner();
+        previousDistanceToCorner = distanceToNextCorner;
         if (!manualControl) carCamera.gameObject.SetActive(false);
         
         accelerate = InputSystem.actions.FindAction("Accelerate");
@@ -125,24 +129,31 @@ public class DriverAgent1 : Agent
     private void FixedUpdate() {
         if (corners.PositionInCornerRadius(transform.position, upcomingCornerIndex)) {
             upcomingCornerIndex = (upcomingCornerIndex + 1) % corners.cornerPoints.Length;
-            //Debug.Log($"Next corner {upcomingCornerIndex}");
-            previousDistanceToCorner = DistanceToNextCorner();
+            previousDistanceToCorner = distanceToNextCorner;
+        } else if (corners.PositionInCornerRadius(transform.position, previousCornerIndex)) {
+            upcomingCornerIndex = (upcomingCornerIndex - 1) % corners.cornerPoints.Length;
+            previousDistanceToCorner = distanceToNextCorner;
+            passedThroughPreviousCorner = true;
         }
         
         GiveRewards();
     }
 
-    private float DistanceToNextCorner() => (upcommingCornerPos - transform.position).magnitude;
 
 
     private void GiveRewards() {
-        float distanceToCorner = DistanceToNextCorner();
+        float distanceToCorner = distanceToNextCorner;
         float progress = previousDistanceToCorner - distanceToCorner;
         previousDistanceToCorner = distanceToCorner;
         GiveReward(progress, 0.01f, logRewards, "progress");
+
+        if (passedThroughPreviousCorner) {
+            GiveReward(-1, 1, logRewards, "wrong way");
+            passedThroughPreviousCorner = false;
+        }
         
         // no speed reward because progress is more representative of desirable behaviour
-        GiveReward(car.currentSpeed, 0.001f, logRewards, "speed"); 
+        // GiveReward(car.currentSpeed, 0.001f, logRewards, "speed"); 
     }
 
     private void GiveReward(float raw, float modifier = 1f, bool log = false, string name = "") {
