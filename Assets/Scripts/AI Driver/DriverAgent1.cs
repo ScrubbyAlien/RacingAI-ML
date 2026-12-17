@@ -166,7 +166,7 @@ public class DriverAgent1 : Agent
         float distanceToCorner = distanceToNextCorner;
         float progress = previousDistanceToCorner - distanceToCorner;
         previousDistanceToCorner = distanceToCorner;
-        GiveRewardDynamic(progress, 0.01f, logRewards, "progress");
+        GiveRewardDynamic(progress, 0.1f, logRewards, "progress");
         GiveRewardDynamic(car.currentSpeed, 0.001f, logRewards, "speed"); 
 
         if (passedThroughPreviousCorner) {
