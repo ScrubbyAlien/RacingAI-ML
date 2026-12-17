@@ -1038,7 +1038,7 @@ MonoBehaviour:
   nrOfCars: 1
   spawnPoints: {fileID: 132232828}
   corners: {fileID: 1946677571}
-  trainLenght: 1000000
+  trainLenght: 2147483647
 --- !u!1 &1946677569
 GameObject:
   m_ObjectHideFlags: 0

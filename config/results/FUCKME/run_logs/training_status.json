@@ -1,0 +1,38 @@
+{
+    "DriverAgent": {
+        "checkpoints": [
+            {
+                "steps": 119552,
+                "file_path": "results\\FUCKME\\DriverAgent\\DriverAgent-119552.onnx",
+                "reward": null,
+                "creation_time": 1797461414.1500225,
+                "auxillary_file_paths": [
+                    "results\\FUCKME\\DriverAgent\\DriverAgent-119552.pt"
+                ]
+            },
+            {
+                "steps": 372992,
+                "file_path": "results\\FUCKME\\DriverAgent\\DriverAgent-372992.onnx",
+                "reward": null,
+                "creation_time": 1797462905.5676203,
+                "auxillary_file_paths": [
+                    "results\\FUCKME\\DriverAgent\\DriverAgent-372992.pt"
+                ]
+            }
+        ],
+        "final_checkpoint": {
+            "steps": 372992,
+            "file_path": "results\\FUCKME\\DriverAgent.onnx",
+            "reward": null,
+            "creation_time": 1797462905.5676203,
+            "auxillary_file_paths": [
+                "results\\FUCKME\\DriverAgent\\DriverAgent-372992.pt"
+            ]
+        }
+    },
+    "metadata": {
+        "stats_format_version": "0.3.0",
+        "mlagents_version": "1.1.0",
+        "torch_version": "2.2.2+cu121"
+    }
+}
