@@ -33,6 +33,7 @@ public class DriverAgent1 : Agent
     private float distanceToNextCorner => (upcommingCornerPos - transform.position).magnitude;
     private float previousDistanceToCorner;
     private bool passedThroughPreviousCorner;
+    private bool scrubbingWall;
 
     private void Start() {
         previousDistanceToCorner = distanceToNextCorner;
@@ -118,11 +119,17 @@ public class DriverAgent1 : Agent
 
     private void OnCollisionEnter(Collision collision) {
         if (collision.gameObject.CompareTag("Barrier")) {
-            AddReward(-1);
+            GiveRewardConstant(-1, logRewards, "collide wall");
 
         }
         else if (collision.gameObject.CompareTag("Car")) {
-            AddReward(-1);
+            GiveRewardConstant(-0.1f, logRewards, "collide car");
+        }
+    }
+
+    private void OnCollisionStay(Collision collision) {
+        if (collision.gameObject.CompareTag("Barrier")) {
+            scrubbingWall = true;
         }
     }
 
@@ -145,21 +152,31 @@ public class DriverAgent1 : Agent
         float distanceToCorner = distanceToNextCorner;
         float progress = previousDistanceToCorner - distanceToCorner;
         previousDistanceToCorner = distanceToCorner;
-        GiveReward(progress, 0.01f, logRewards, "progress");
+        GiveRewardDynamic(progress, 0.01f, logRewards, "progress");
 
         if (passedThroughPreviousCorner) {
-            GiveReward(-1, 1, logRewards, "wrong way");
+            GiveRewardConstant(-1, logRewards, "wrong way");
             passedThroughPreviousCorner = false;
+        }
+
+        if (scrubbingWall) {
+            GiveRewardConstant(-0.1f, logRewards, "wrong way");
+            scrubbingWall = false;
         }
         
         // no speed reward because progress is more representative of desirable behaviour
         // GiveReward(car.currentSpeed, 0.001f, logRewards, "speed"); 
     }
 
-    private void GiveReward(float raw, float modifier = 1f, bool log = false, string name = "") {
+    private void GiveRewardDynamic(float raw, float modifier = 1f, bool log = false, string name = "") {
         float reward = raw * modifier;
         AddReward(reward);
         if (log) Debug.Log($"Reward for {name}. raw: {raw} | mod: {modifier} | reward: {reward}");
+    }
+
+    private void GiveRewardConstant(float reward, bool log, string name) {
+        AddReward(reward);
+        if (log) Debug.Log($"Reward for {name}: {reward}");
     }
 
 }
