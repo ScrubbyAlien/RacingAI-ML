@@ -5,12 +5,12 @@ using UnityEngine;
 public class TrainHandler : MonoBehaviour
 {
     [SerializeField] private List<DriverAgent1> AICars;
-    [SerializeField] private int nrOfCars = 8;
     [SerializeField] private SpawnPoints spawnPoints;
     [SerializeField] private Corners corners;
     //private List<DriverAgent1> agents;
     float timer;
     [SerializeField] private int trainLenght = 120;
+    [SerializeField] private float carSize = 0.5f;
 
     private void Start()
     {
@@ -20,12 +20,16 @@ public class TrainHandler : MonoBehaviour
     private void ResetCars()
     {
         int spawnPointIndex = spawnPoints.GetSpawnPoint();
-        
-        foreach(DriverAgent1 car  in AICars)
-        {
-            car.rb.Move(spawnPoints.spawnPoints[spawnPointIndex].pos1, Quaternion.Euler(0, spawnPoints.spawnPoints[spawnPointIndex].angle, 0));
 
-            car.upcomingCornerIndex = spawnPoints.spawnPoints[spawnPointIndex].cornerID;
+        Vector3[] carSpawnPoints = spawnPoints.GetSpawnPoints(spawnPointIndex, AICars.Count, carSize);
+
+        for(int i = 0; i < AICars.Count; i++)
+        {
+            AICars[i].rb.Move(carSpawnPoints[i], Quaternion.Euler(0, spawnPoints.spawnPoints[spawnPointIndex].angle, 0));
+
+            AICars[i].upcomingCornerIndex = spawnPoints.spawnPoints[spawnPointIndex].cornerID;
+
+            AICars[i].EpisodeInterrupted();
         }
     }
 
