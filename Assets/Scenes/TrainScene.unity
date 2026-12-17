@@ -518,6 +518,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: AICar (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 7133948608530377, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5921710921974586350, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
       propertyPath: m_LocalPosition.x
       value: 4.43
@@ -558,6 +562,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7446464990974525798, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
+      propertyPath: acceleration
+      value: 80
+      objectReference: {fileID: 0}
+    - target: {fileID: 7446464990974525798, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
+      propertyPath: baseAcceleration
+      value: 80
+      objectReference: {fileID: 0}
     - target: {fileID: 8375288172106204408, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
       propertyPath: Record
       value: 0
@@ -574,6 +586,10 @@ PrefabInstance:
       propertyPath: logRewards
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8740376917315467215, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
+      propertyPath: trainHandler
+      value: 
+      objectReference: {fileID: 1561953191}
     - target: {fileID: 8740376917315467215, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
       propertyPath: manualControl
       value: 1
@@ -638,6 +654,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: AICar (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 7133948608530377, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5921710921974586350, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
       propertyPath: m_LocalPosition.x
       value: 5.15
@@ -678,6 +698,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7446464990974525798, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
+      propertyPath: topSpeed
+      value: 35
+      objectReference: {fileID: 0}
     - target: {fileID: 8375288172106204408, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
       propertyPath: Record
       value: 0
@@ -694,6 +718,10 @@ PrefabInstance:
       propertyPath: logRewards
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8740376917315467215, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
+      propertyPath: trainHandler
+      value: 
+      objectReference: {fileID: 1561953191}
     - target: {fileID: 8740376917315467215, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
       propertyPath: manualControl
       value: 1
@@ -853,6 +881,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: AICar (10)
       objectReference: {fileID: 0}
+    - target: {fileID: 7133948608530377, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5921710921974586350, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
       propertyPath: m_LocalPosition.x
       value: 3.9
@@ -909,6 +941,10 @@ PrefabInstance:
       propertyPath: logRewards
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8740376917315467215, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
+      propertyPath: trainHandler
+      value: 
+      objectReference: {fileID: 1561953191}
     - target: {fileID: 8740376917315467215, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
       propertyPath: manualControl
       value: 1
@@ -973,6 +1009,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: AICar (7)
       objectReference: {fileID: 0}
+    - target: {fileID: 7133948608530377, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5921710921974586350, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
       propertyPath: m_LocalPosition.x
       value: 6.43
@@ -1013,6 +1053,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7446464990974525798, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
+      propertyPath: topSpeed
+      value: 30
+      objectReference: {fileID: 0}
     - target: {fileID: 8375288172106204408, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
       propertyPath: Record
       value: 0
@@ -1029,6 +1073,10 @@ PrefabInstance:
       propertyPath: logRewards
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8740376917315467215, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
+      propertyPath: trainHandler
+      value: 
+      objectReference: {fileID: 1561953191}
     - target: {fileID: 8740376917315467215, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
       propertyPath: manualControl
       value: 1
@@ -1093,6 +1141,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: AICar (5)
       objectReference: {fileID: 0}
+    - target: {fileID: 7133948608530377, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5921710921974586350, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
       propertyPath: m_LocalPosition.x
       value: 3.9299998
@@ -1133,6 +1185,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7446464990974525798, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
+      propertyPath: topSpeed
+      value: 45
+      objectReference: {fileID: 0}
     - target: {fileID: 8375288172106204408, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
       propertyPath: Record
       value: 0
@@ -1149,6 +1205,10 @@ PrefabInstance:
       propertyPath: logRewards
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8740376917315467215, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
+      propertyPath: trainHandler
+      value: 
+      objectReference: {fileID: 1561953191}
     - target: {fileID: 8740376917315467215, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
       propertyPath: manualControl
       value: 1
@@ -1213,6 +1273,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: AICar (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 7133948608530377, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5921710921974586350, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
       propertyPath: m_LocalPosition.x
       value: 6.68
@@ -1253,6 +1317,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7446464990974525798, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
+      propertyPath: acceleration
+      value: 96
+      objectReference: {fileID: 0}
+    - target: {fileID: 7446464990974525798, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
+      propertyPath: baseAcceleration
+      value: 96
+      objectReference: {fileID: 0}
+    - target: {fileID: 7446464990974525798, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
+      propertyPath: slipstreamAcceleration
+      value: 120
+      objectReference: {fileID: 0}
     - target: {fileID: 8375288172106204408, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
       propertyPath: Record
       value: 0
@@ -1269,6 +1345,10 @@ PrefabInstance:
       propertyPath: logRewards
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8740376917315467215, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
+      propertyPath: trainHandler
+      value: 
+      objectReference: {fileID: 1561953191}
     - target: {fileID: 8740376917315467215, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
       propertyPath: manualControl
       value: 1
@@ -1645,6 +1725,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: AICar
       objectReference: {fileID: 0}
+    - target: {fileID: 1567854462246431405, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5921710921974586350, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
       propertyPath: m_LocalPosition.x
       value: 4.3492527
@@ -1701,6 +1785,10 @@ PrefabInstance:
       propertyPath: logRewards
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8740376917315467215, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
+      propertyPath: trainHandler
+      value: 
+      objectReference: {fileID: 1561953191}
     - target: {fileID: 8740376917315467215, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
       propertyPath: manualControl
       value: 1
@@ -1765,6 +1853,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: AICar (9)
       objectReference: {fileID: 0}
+    - target: {fileID: 7133948608530377, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5921710921974586350, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
       propertyPath: m_LocalPosition.x
       value: 3.15
@@ -1805,6 +1897,22 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7446464990974525798, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
+      propertyPath: topSpeed
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: 7446464990974525798, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
+      propertyPath: acceleration
+      value: 140
+      objectReference: {fileID: 0}
+    - target: {fileID: 7446464990974525798, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
+      propertyPath: baseAcceleration
+      value: 140
+      objectReference: {fileID: 0}
+    - target: {fileID: 7446464990974525798, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
+      propertyPath: slipstreamAcceleration
+      value: 150
+      objectReference: {fileID: 0}
     - target: {fileID: 8375288172106204408, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
       propertyPath: Record
       value: 0
@@ -1821,6 +1929,10 @@ PrefabInstance:
       propertyPath: logRewards
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8740376917315467215, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
+      propertyPath: trainHandler
+      value: 
+      objectReference: {fileID: 1561953191}
     - target: {fileID: 8740376917315467215, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
       propertyPath: manualControl
       value: 1
@@ -1885,6 +1997,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: AICar (8)
       objectReference: {fileID: 0}
+    - target: {fileID: 7133948608530377, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5921710921974586350, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
       propertyPath: m_LocalPosition.x
       value: 6.15
@@ -1925,6 +2041,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7446464990974525798, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
+      propertyPath: topSpeed
+      value: 45
+      objectReference: {fileID: 0}
+    - target: {fileID: 7446464990974525798, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
+      propertyPath: acceleration
+      value: 110
+      objectReference: {fileID: 0}
+    - target: {fileID: 7446464990974525798, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
+      propertyPath: baseAcceleration
+      value: 110
+      objectReference: {fileID: 0}
     - target: {fileID: 8375288172106204408, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
       propertyPath: Record
       value: 0
@@ -1941,6 +2069,10 @@ PrefabInstance:
       propertyPath: logRewards
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8740376917315467215, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
+      propertyPath: trainHandler
+      value: 
+      objectReference: {fileID: 1561953191}
     - target: {fileID: 8740376917315467215, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
       propertyPath: manualControl
       value: 1
@@ -2019,7 +2151,7 @@ MonoBehaviour:
   - {fileID: 198620872}
   spawnPoints: {fileID: 132232828}
   corners: {fileID: 1946677571}
-  trainLenght: 180
+  trainLenght: 60
   carSize: 2.5
 --- !u!1 &1946677569
 GameObject:
@@ -2076,9 +2208,11 @@ MonoBehaviour:
   - {x: 179.92874, y: 0, z: -275.00433}
   - {x: 173.78279, y: 0, z: -217.33333}
   - {x: 219.24527, y: 0, z: -211.69365}
+  - {x: 243.18048, y: 0, z: -186.90924}
   - {x: 99.77243, y: 0, z: -102.664}
   - {x: 10.477935, y: 0, z: -102.51008}
   - {x: 4.4140577, y: 0, z: -226.8717}
+  - {x: -19.515951, y: 0, z: -251.35918}
   - {x: -44.545532, y: 0, z: -147.11841}
   - {x: -242.6955, y: 0, z: -141.8562}
   - {x: -267.67538, y: 0, z: 0.5372908}
@@ -2091,7 +2225,7 @@ MonoBehaviour:
   - {x: -39.24374, y: 0, z: -31.086973}
   - {x: -33.658516, y: 0, z: -56.061188}
   - {x: 0.296669, y: 0, z: -61.103275}
-  cornerCheckRadius: 7
+  cornerCheckRadius: 8
 --- !u!1001 &1993119211
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2231,6 +2365,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: AICar (4)
       objectReference: {fileID: 0}
+    - target: {fileID: 7133948608530377, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5921710921974586350, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
       propertyPath: m_LocalPosition.x
       value: 5.18
@@ -2287,6 +2425,10 @@ PrefabInstance:
       propertyPath: logRewards
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8740376917315467215, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
+      propertyPath: trainHandler
+      value: 
+      objectReference: {fileID: 1561953191}
     - target: {fileID: 8740376917315467215, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
       propertyPath: manualControl
       value: 1
@@ -2351,6 +2493,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: AICar (6)
       objectReference: {fileID: 0}
+    - target: {fileID: 7133948608530377, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5921710921974586350, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
       propertyPath: m_LocalPosition.x
       value: 6.68
@@ -2391,6 +2537,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7446464990974525798, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
+      propertyPath: acceleration
+      value: 97
+      objectReference: {fileID: 0}
+    - target: {fileID: 7446464990974525798, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
+      propertyPath: baseAcceleration
+      value: 97
+      objectReference: {fileID: 0}
     - target: {fileID: 8375288172106204408, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
       propertyPath: Record
       value: 0
@@ -2407,6 +2561,10 @@ PrefabInstance:
       propertyPath: logRewards
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8740376917315467215, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
+      propertyPath: trainHandler
+      value: 
+      objectReference: {fileID: 1561953191}
     - target: {fileID: 8740376917315467215, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
       propertyPath: manualControl
       value: 1

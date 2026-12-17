@@ -22,6 +22,9 @@ public class DriverAgent1 : Agent
     public CarLogic car;
     public Rigidbody rb;
     public int upcomingCornerIndex;
+
+    [SerializeField] private TrainHandler trainHandler;
+
     private int followingCornerIndex => corners.GetOffsetIndex(upcomingCornerIndex, 1);
     private int previousCornerIndex => corners.GetOffsetIndex(upcomingCornerIndex, -1);
     private Vector3 upcommingCornerPos => corners.cornerPoints[upcomingCornerIndex];
@@ -62,8 +65,12 @@ public class DriverAgent1 : Agent
 
     //On reset on agent aka when it spawns
     public override void OnEpisodeBegin() {
-        rb.linearVelocity = Vector3.zero;
-        rb.angularVelocity = Vector3.zero;
+        car.ResetCarState();
+        takingCorner = false;
+        passedThroughPreviousCorner = false;
+        scrubbingWall = false;
+        passedCornersWithoutMistake = 0;
+        previousDistanceToCorner = distanceToNextCorner;
     }
 
     //Outputs here
@@ -120,6 +127,12 @@ public class DriverAgent1 : Agent
             GiveRewardConstant(-1, logRewards, "collide wall");
             passedCornersWithoutMistake = 0;
 
+            if(trainHandler != null)
+            {
+                trainHandler.ResetMePlease(this);
+            }
+
+
         }
         else if (collision.gameObject.CompareTag("Car")) {
             GiveRewardConstant(-0.1f, logRewards, "collide car");
@@ -138,7 +151,7 @@ public class DriverAgent1 : Agent
             upcomingCornerIndex = followingCornerIndex;
             previousDistanceToCorner = distanceToNextCorner;
             passedCornersWithoutMistake++;
-            // GiveRewardDynamic(passedCornersWithoutMistake, 0.1f, logRewards, "consistency");
+            GiveRewardDynamic(passedCornersWithoutMistake, 0.1f, logRewards, "consistency");
             takingCorner = true;
         }
         else if (!takingCorner && corners.PositionInCornerRadius(transform.position, previousCornerIndex)) {
@@ -154,8 +167,6 @@ public class DriverAgent1 : Agent
         {
             takingCorner = false;
         } 
-        
-        Debug.Log(passedCornersWithoutMistake);
         GiveRewards();
     }
 

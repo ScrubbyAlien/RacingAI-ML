@@ -1,4 +1,5 @@
 using System;
+using System.Runtime.ConstrainedExecution;
 using UnityEngine;
 
 public class CarLogic : MonoBehaviour
@@ -139,6 +140,18 @@ public class CarLogic : MonoBehaviour
         {
             rb.linearVelocity = rb.linearVelocity * 0.9f;
         }
+    }
+
+    public void ResetCarState()
+    {
+        rb.linearVelocity = Vector3.zero;
+        rb.angularVelocity = Vector3.zero;
+        turnStrength = 0;
+        currentSpeed = 0;
+        isAccelerating = false;
+        isBraking = false;
+        turnInput = 0;
+        acceleration = baseAcceleration;
     }
 
 }
