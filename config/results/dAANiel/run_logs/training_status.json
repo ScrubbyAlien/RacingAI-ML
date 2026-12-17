@@ -1,0 +1,65 @@
+{
+    "DriverAgent": {
+        "checkpoints": [
+            {
+                "steps": 1499793,
+                "file_path": "results\\dAANiel\\DriverAgent\\DriverAgent-1499793.onnx",
+                "reward": null,
+                "creation_time": 1797515712.4150045,
+                "auxillary_file_paths": [
+                    "results\\dAANiel\\DriverAgent\\DriverAgent-1499793.pt"
+                ]
+            },
+            {
+                "steps": 1999802,
+                "file_path": "results\\dAANiel\\DriverAgent\\DriverAgent-1999802.onnx",
+                "reward": null,
+                "creation_time": 1797516360.1274366,
+                "auxillary_file_paths": [
+                    "results\\dAANiel\\DriverAgent\\DriverAgent-1999802.pt"
+                ]
+            },
+            {
+                "steps": 2000570,
+                "file_path": "results\\dAANiel\\DriverAgent\\DriverAgent-2000570.onnx",
+                "reward": null,
+                "creation_time": 1797516360.265187,
+                "auxillary_file_paths": [
+                    "results\\dAANiel\\DriverAgent\\DriverAgent-2000570.pt"
+                ]
+            },
+            {
+                "steps": 2000570,
+                "file_path": "results\\dAANiel\\DriverAgent\\DriverAgent-2000570.onnx",
+                "reward": null,
+                "creation_time": 1797522723.993479,
+                "auxillary_file_paths": [
+                    "results\\dAANiel\\DriverAgent\\DriverAgent-2000570.pt"
+                ]
+            },
+            {
+                "steps": 2000570,
+                "file_path": "results\\dAANiel\\DriverAgent\\DriverAgent-2000570.onnx",
+                "reward": null,
+                "creation_time": 1797522785.9625285,
+                "auxillary_file_paths": [
+                    "results\\dAANiel\\DriverAgent\\DriverAgent-2000570.pt"
+                ]
+            }
+        ],
+        "final_checkpoint": {
+            "steps": 2000570,
+            "file_path": "results\\dAANiel\\DriverAgent.onnx",
+            "reward": null,
+            "creation_time": 1797522785.9625285,
+            "auxillary_file_paths": [
+                "results\\dAANiel\\DriverAgent\\DriverAgent-2000570.pt"
+            ]
+        }
+    },
+    "metadata": {
+        "stats_format_version": "0.3.0",
+        "mlagents_version": "1.1.0",
+        "torch_version": "2.2.2+cu121"
+    }
+}

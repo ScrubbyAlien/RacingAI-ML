@@ -19,8 +19,7 @@ public class DriverAgent1 : Agent
     
     
     public Corners corners;
-    [SerializeField]
-    CarLogic car;
+    public CarLogic car;
     public Rigidbody rb;
     public int upcomingCornerIndex;
     private int followingCornerIndex => corners.GetOffsetIndex(upcomingCornerIndex, 1);
