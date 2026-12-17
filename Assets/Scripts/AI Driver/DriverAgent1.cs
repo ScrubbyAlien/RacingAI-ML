@@ -150,6 +150,8 @@ public class DriverAgent1 : Agent
         float progress = previousDistanceToCorner - distanceToCorner;
         previousDistanceToCorner = distanceToCorner;
         GiveRewardDynamic(progress, 0.01f, logRewards, "progress");
+        GiveRewardDynamic(car.currentSpeed, 0.001f, logRewards, "speed"); 
+        
 
         if (passedThroughPreviousCorner) {
             GiveRewardConstant(-1, logRewards, "wrong way");
@@ -157,12 +159,10 @@ public class DriverAgent1 : Agent
         }
 
         if (scrubbingWall) {
-            GiveRewardConstant(-0.1f, logRewards, "wrong way");
+            GiveRewardConstant(-0.1f, logRewards, "scrubbing wall");
             scrubbingWall = false;
         }
         
-        // no speed reward because progress is more representative of desirable behaviour
-        // GiveReward(car.currentSpeed, 0.001f, logRewards, "speed"); 
     }
 
     private void GiveRewardDynamic(float raw, float modifier = 1f, bool log = false, string name = "") {

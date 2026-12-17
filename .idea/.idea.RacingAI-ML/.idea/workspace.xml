@@ -6,11 +6,7 @@
   <component name="ChangeListManager">
     <list default="true" id="c74c961d-8b9b-4305-aa04-34091ee6e6a3" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.RacingAI-ML/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.RacingAI-ML/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/ML-Agents/Timers/TrainScene_timers.json" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/ML-Agents/Timers/TrainScene_timers.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/AICar.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/AICar.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/TrainScene.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/TrainScene.unity" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scripts/AI Driver/DriverAgent1.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/AI Driver/DriverAgent1.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Corners.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Corners.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -126,7 +122,7 @@
       <workItem from="1797244241178" duration="6210000" />
       <workItem from="1797350315629" duration="5684000" />
       <workItem from="1797426170483" duration="8119000" />
-      <workItem from="1797498647388" duration="4161000" />
+      <workItem from="1797498647388" duration="4885000" />
     </task>
     <servers />
   </component>
