@@ -1,6 +1,7 @@
 using System;
 using Unity.MLAgents;
 using Unity.MLAgents.Actuators;
+using Unity.MLAgents.Policies;
 using Unity.MLAgents.Sensors;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -8,8 +9,6 @@ using UnityEngine.InputSystem;
 
 public class DriverAgent1 : Agent
 {
-    [SerializeField]
-    private bool manualControl;
     [SerializeField]
     private bool logRewards;
     [SerializeField]
@@ -24,8 +23,8 @@ public class DriverAgent1 : Agent
     CarLogic car;
     public Rigidbody rb;
     public int upcomingCornerIndex;
-    private int followingCornerIndex => (upcomingCornerIndex + 1) % corners.cornerPoints.Length;
-    private int previousCornerIndex => (upcomingCornerIndex - 1) % corners.cornerPoints.Length;
+    private int followingCornerIndex => corners.GetOffsetIndex(upcomingCornerIndex, 1);
+    private int previousCornerIndex => corners.GetOffsetIndex(upcomingCornerIndex, -1);
     private Vector3 upcommingCornerPos => corners.cornerPoints[upcomingCornerIndex];
     private Vector3 followingCornerPos => corners.cornerPoints[followingCornerIndex];
     private Vector3 previousCornerPosition => corners.cornerPoints[previousCornerIndex];
@@ -37,7 +36,8 @@ public class DriverAgent1 : Agent
 
     private void Start() {
         previousDistanceToCorner = distanceToNextCorner;
-        if (!manualControl) carCamera.gameObject.SetActive(false);
+        BehaviorParameters behaviorParameters = GetComponent<BehaviorParameters>();
+        if (behaviorParameters.BehaviorType == BehaviorType.HeuristicOnly) carCamera.gameObject.SetActive(true);
         
         accelerate = InputSystem.actions.FindAction("Accelerate");
         brake = InputSystem.actions.FindAction("Brake");
@@ -95,25 +95,22 @@ public class DriverAgent1 : Agent
     }
 
     public override void Heuristic(in ActionBuffers actionsOut) {
-        if (manualControl) {
-            ActionSegment<int> discrete = actionsOut.DiscreteActions;
-            discrete[0] = accelerate.IsPressed() ? 1 : 0;
-            discrete[1] = brake.IsPressed() ? 1 : 0;
-            float turnValue = turn.ReadValue<float>();
+        ActionSegment<int> discrete = actionsOut.DiscreteActions;
+        discrete[0] = accelerate.IsPressed() ? 1 : 0;
+        discrete[1] = brake.IsPressed() ? 1 : 0;
+        float turnValue = turn.ReadValue<float>();
 
-            if(turnValue > 0.1)
-            {
-                discrete[2] = 2;
-            }
-            else if(turnValue < -0.1)
-            {
-                discrete[2] = 0;
-            }
-            else
-            {
-                discrete[2] = 1;
-            }
-
+        if(turnValue > 0.1)
+        {
+            discrete[2] = 2;
+        }
+        else if(turnValue < -0.1)
+        {
+            discrete[2] = 0;
+        }
+        else
+        {
+            discrete[2] = 1;
         }
     }
 
@@ -135,10 +132,10 @@ public class DriverAgent1 : Agent
 
     private void FixedUpdate() {
         if (corners.PositionInCornerRadius(transform.position, upcomingCornerIndex)) {
-            upcomingCornerIndex = (upcomingCornerIndex + 1) % corners.cornerPoints.Length;
+            upcomingCornerIndex = followingCornerIndex;
             previousDistanceToCorner = distanceToNextCorner;
         } else if (corners.PositionInCornerRadius(transform.position, previousCornerIndex)) {
-            upcomingCornerIndex = (upcomingCornerIndex - 1) % corners.cornerPoints.Length;
+            upcomingCornerIndex = previousCornerIndex;
             previousDistanceToCorner = distanceToNextCorner;
             passedThroughPreviousCorner = true;
         }

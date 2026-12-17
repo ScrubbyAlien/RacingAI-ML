@@ -894,6 +894,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 5022602860645237092, guid: e034e567294f0df47a37a58bab782354, type: 3}
     - target: {fileID: -6275663543648053485, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
+      propertyPath: m_BehaviorType
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -6275663543648053485, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
       propertyPath: 'm_BrainParameters.VectorActionSize.Array.data[0]'
       value: 2
       objectReference: {fileID: 0}
@@ -975,7 +979,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8740376917315467215, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
       propertyPath: manualControl
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

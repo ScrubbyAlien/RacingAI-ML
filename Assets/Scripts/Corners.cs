@@ -11,7 +11,7 @@ public class Corners : MonoBehaviour
         if (cornerIndex >= cornerPoints.Length) return false;
         return Vector3.SqrMagnitude(position - cornerPoints[cornerIndex]) <= cornerCheckRadius * cornerCheckRadius;
     }
-    
+
     public void OnDrawGizmosSelected() {
         if (cornerPoints.Length > 1) {
             Gizmos.DrawLineStrip(cornerPoints, true);
@@ -21,4 +21,10 @@ public class Corners : MonoBehaviour
             Gizmos.DrawWireSphere(cornerPoint, cornerCheckRadius);
         }
     }
+
+    public int GetOffsetIndex(int index, int offset) {
+        int newIndex = index + offset;
+        return newIndex < 0 ? cornerPoints.Length + newIndex : newIndex % cornerPoints.Length;
+    }
+
 }
