@@ -356,24 +356,24 @@ MonoBehaviour:
     cornerID: 4
     angle: 180
   - pos1: {x: 19.797947, y: 0, z: -99.60155}
-    pos2: {x: 98.3918, y: 0, z: -105.44374}
-    cornerID: 9
-    angle: 270
-  - pos1: {x: 1.4640032, y: 0, z: -214.34052}
-    pos2: {x: 8.08486, y: 0, z: -109.61144}
+    pos2: {x: 97.96947, y: 0, z: -105.706535}
     cornerID: 10
+    angle: 270
+  - pos1: {x: 1.0260149, y: 0, z: -214.49803}
+    pos2: {x: 8.08486, y: 0, z: -109.61144}
+    cornerID: 11
     angle: 180
   - pos1: {x: -41.392998, y: 0, z: -224.62408}
     pos2: {x: -47.93163, y: 0, z: -155.71739}
-    cornerID: 11
+    cornerID: 13
     angle: 0
   - pos1: {x: -230.15015, y: 0, z: -138.26761}
     pos2: {x: -54.331985, y: 0, z: -145.13705}
-    cornerID: 12
+    cornerID: 14
     angle: 270
   - pos1: {x: -133.13489, y: 0, z: 115.86627}
     pos2: {x: -126.291954, y: 0, z: -47.872242}
-    cornerID: 17
+    cornerID: 19
     angle: 180
 --- !u!1001 &133282942
 PrefabInstance:
