@@ -24,6 +24,7 @@ public class DriverAgent1 : Agent
     public int upcomingCornerIndex;
 
     [SerializeField] private TrainHandler trainHandler;
+    [SerializeField] private PCGTrainHandler pCGTrainHandler;
 
     private int followingCornerIndex => corners.GetOffsetIndex(upcomingCornerIndex, 1);
     private int previousCornerIndex => corners.GetOffsetIndex(upcomingCornerIndex, -1);
@@ -130,6 +131,11 @@ public class DriverAgent1 : Agent
             if(trainHandler != null)
             {
                // trainHandler.ResetMePlease(this);
+            }
+
+            if(pCGTrainHandler != null)
+            {
+                pCGTrainHandler.ResetMePlease(this);
             }
 
 
