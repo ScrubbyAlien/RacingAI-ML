@@ -414,7 +414,7 @@ PrefabInstance:
     - target: {fileID: -6275663543648053485, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
       propertyPath: m_Model
       value: 
-      objectReference: {fileID: 5022602860645237092, guid: 85509df31e7c22446bfca9aec81e3042, type: 3}
+      objectReference: {fileID: 0}
     - target: {fileID: -6275663543648053485, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
       propertyPath: m_BehaviorType
       value: 0
@@ -1709,7 +1709,7 @@ PrefabInstance:
     - target: {fileID: -6275663543648053485, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
       propertyPath: m_Model
       value: 
-      objectReference: {fileID: 5022602860645237092, guid: 85509df31e7c22446bfca9aec81e3042, type: 3}
+      objectReference: {fileID: 0}
     - target: {fileID: -6275663543648053485, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
       propertyPath: m_BehaviorType
       value: 0
@@ -1995,7 +1995,7 @@ PrefabInstance:
     - target: {fileID: -6275663543648053485, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
       propertyPath: m_Model
       value: 
-      objectReference: {fileID: 5022602860645237092, guid: 85509df31e7c22446bfca9aec81e3042, type: 3}
+      objectReference: {fileID: 0}
     - target: {fileID: -6275663543648053485, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
       propertyPath: m_BehaviorType
       value: 0
@@ -2355,7 +2355,7 @@ PrefabInstance:
     - target: {fileID: -6275663543648053485, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
       propertyPath: m_Model
       value: 
-      objectReference: {fileID: 5022602860645237092, guid: 85509df31e7c22446bfca9aec81e3042, type: 3}
+      objectReference: {fileID: 0}
     - target: {fileID: -6275663543648053485, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
       propertyPath: m_BehaviorType
       value: 0
@@ -2798,7 +2798,7 @@ PrefabInstance:
     - target: {fileID: -6275663543648053485, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
       propertyPath: m_Model
       value: 
-      objectReference: {fileID: 5022602860645237092, guid: 85509df31e7c22446bfca9aec81e3042, type: 3}
+      objectReference: {fileID: 0}
     - target: {fileID: -6275663543648053485, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
       propertyPath: m_BehaviorType
       value: 0
@@ -3023,7 +3023,7 @@ PrefabInstance:
     - target: {fileID: -6275663543648053485, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
       propertyPath: m_Model
       value: 
-      objectReference: {fileID: 5022602860645237092, guid: 85509df31e7c22446bfca9aec81e3042, type: 3}
+      objectReference: {fileID: 0}
     - target: {fileID: -6275663543648053485, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
       propertyPath: m_BehaviorType
       value: 0
@@ -3055,6 +3055,10 @@ PrefabInstance:
     - target: {fileID: 7133948608530377, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
       propertyPath: m_Name
       value: AICar
+      objectReference: {fileID: 0}
+    - target: {fileID: 7133948608530377, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1567854462246431405, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
       propertyPath: m_IsActive
@@ -3114,7 +3118,7 @@ PrefabInstance:
       objectReference: {fileID: 1219600705}
     - target: {fileID: 8740376917315467215, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
       propertyPath: logRewards
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8740376917315467215, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
       propertyPath: trainHandler
@@ -3188,7 +3192,7 @@ PrefabInstance:
     - target: {fileID: -6275663543648053485, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
       propertyPath: m_Model
       value: 
-      objectReference: {fileID: 5022602860645237092, guid: 85509df31e7c22446bfca9aec81e3042, type: 3}
+      objectReference: {fileID: 0}
     - target: {fileID: -6275663543648053485, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
       propertyPath: m_BehaviorType
       value: 0
@@ -3616,7 +3620,7 @@ PrefabInstance:
     - target: {fileID: -6275663543648053485, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
       propertyPath: m_Model
       value: 
-      objectReference: {fileID: 5022602860645237092, guid: 85509df31e7c22446bfca9aec81e3042, type: 3}
+      objectReference: {fileID: 0}
     - target: {fileID: -6275663543648053485, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
       propertyPath: m_BehaviorType
       value: 0
@@ -3828,7 +3832,7 @@ MonoBehaviour:
   - {fileID: 2004711467}
   spawnPoints: {fileID: 1219600706}
   corners: {fileID: 1219600705}
-  trainLenght: 500
+  trainLenght: 300
   carSize: 2.5
   trackCorners:
   - {fileID: 11400000, guid: 98cfeccc0c6f5d344a5d2c84d029043b, type: 2}
@@ -3836,8 +3840,8 @@ MonoBehaviour:
   trackStraights:
   - {fileID: 11400000, guid: ac94aa4b0b72576479732ebc8823d1c0, type: 2}
   trackStart: {fileID: 308359445}
-  MaxStraightsInARow: 10
-  trackLenght: 200
+  MaxStraightsInARow: 15
+  trackLenght: 300
 --- !u!1 &1229707058
 GameObject:
   m_ObjectHideFlags: 0
@@ -5101,7 +5105,7 @@ PrefabInstance:
     - target: {fileID: -6275663543648053485, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
       propertyPath: m_Model
       value: 
-      objectReference: {fileID: 5022602860645237092, guid: 85509df31e7c22446bfca9aec81e3042, type: 3}
+      objectReference: {fileID: 0}
     - target: {fileID: -6275663543648053485, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
       propertyPath: m_BehaviorType
       value: 0
@@ -5335,7 +5339,7 @@ PrefabInstance:
     - target: {fileID: -6275663543648053485, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
       propertyPath: m_Model
       value: 
-      objectReference: {fileID: 5022602860645237092, guid: 85509df31e7c22446bfca9aec81e3042, type: 3}
+      objectReference: {fileID: 0}
     - target: {fileID: -6275663543648053485, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
       propertyPath: m_BehaviorType
       value: 0
@@ -5781,7 +5785,7 @@ PrefabInstance:
     - target: {fileID: -6275663543648053485, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
       propertyPath: m_Model
       value: 
-      objectReference: {fileID: 5022602860645237092, guid: 85509df31e7c22446bfca9aec81e3042, type: 3}
+      objectReference: {fileID: 0}
     - target: {fileID: -6275663543648053485, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
       propertyPath: m_BehaviorType
       value: 0

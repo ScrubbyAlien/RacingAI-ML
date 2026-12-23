@@ -161,18 +161,24 @@ public class DriverAgent1 : Agent
             takingCorner = true;
         }
         else if (!takingCorner && corners.PositionInCornerRadius(transform.position, previousCornerIndex)) {
+            /*
             upcomingCornerIndex = previousCornerIndex;
             previousDistanceToCorner = distanceToNextCorner;
             passedThroughPreviousCorner = true;
             passedCornersWithoutMistake = 0;
             takingCorner = true;
+            */
         }
         else if (takingCorner && 
                  !corners.PositionInCornerRadius(transform.position, previousCornerIndex) && 
                  !corners.PositionInCornerRadius(transform.position, upcomingCornerIndex)) 
         {
             takingCorner = false;
-        } 
+        }
+
+        //Penalty always, hopefully forces the ai to always strive to drive the right way.
+        AddReward(-0.0005f);
+
         GiveRewards();
     }
 
@@ -183,7 +189,7 @@ public class DriverAgent1 : Agent
         float progress = previousDistanceToCorner - distanceToCorner;
         previousDistanceToCorner = distanceToCorner;
         GiveRewardDynamic(progress, 0.1f, logRewards, "progress");
-        GiveRewardDynamic(car.currentSpeed, 0.001f, logRewards, "speed"); 
+        //GiveRewardDynamic(car.currentSpeed, 0.001f, logRewards, "speed"); 
 
         if (passedThroughPreviousCorner) {
             GiveRewardConstant(-1, logRewards, "wrong way");

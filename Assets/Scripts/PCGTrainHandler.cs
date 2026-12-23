@@ -14,6 +14,7 @@ public class PCGTrainHandler : MonoBehaviour
     [SerializeField] private float carSize = 0.5f;
 
     private int spawnPointIndex;
+    private List<DriverAgent1> carCrashed = new List<DriverAgent1>();
 
 
     [Header("Track Setup")]
@@ -130,6 +131,7 @@ public class PCGTrainHandler : MonoBehaviour
             GenerateTrack();
             ResetCars();
             EpisodeInterrupted();
+            carCrashed.Clear();
             timer = trainLenght;
         }
     }
@@ -144,6 +146,22 @@ public class PCGTrainHandler : MonoBehaviour
 
     public void ResetMePlease(DriverAgent1 car)
     {
+
+        if (!carCrashed.Contains(car))
+        {
+            carCrashed.Add(car);
+
+            Debug.Log(carCrashed.Count);
+
+            if(carCrashed.Count > AICars.Count / 2)
+            {
+                carCrashed.Clear();
+                ResetCars();
+                EpisodeInterrupted();
+            }
+        }
+
+        /*
         Vector3[] carSpawnPoints = spawnPoints.GetSpawnPoints(spawnPointIndex, AICars.Count, carSize);
 
         car.transform.position = carSpawnPoints[0];
@@ -153,6 +171,7 @@ public class PCGTrainHandler : MonoBehaviour
 
         car.car.ResetCarState();
         car.EndEpisode();
+        */
     }
 
     private void DestoryTrack()
