@@ -49,23 +49,36 @@ public class PCGTrainHandler : MonoBehaviour
 
         while (currentTrackLenght > 0)
         {
-            // Build Straights
+
+            // Only allow skew straights when heading straight from the start (turnCount == 0)
+            List<TrackStraight> allowedStraights = (turnCount == 0)
+                ? trackStraights
+                : trackStraights.Where(s => !IsSkewStraight(s)).ToList();
+
+            if (allowedStraights.Count == 0)
+                allowedStraights = trackStraights;
+
+            TrackStraight straight = allowedStraights[Random.Range(0, allowedStraights.Count)];
+
             Quaternion straightRot = baseRot * Quaternion.Euler(0f, turnCount * 90f, 0f);
             int nrOfStraights = Random.Range(1, MaxStraightsInARow + 1);
 
+            Vector3 rawCenter = new Vector3(straight.lenght / 2f, 0f, straight.startOffset);
+            Vector3 rawEnd = straight.endPosition != Vector3.zero
+                ? new Vector3(straight.endPosition.x, 0f, straight.endPosition.z)
+                : new Vector3(straight.lenght, 0f, 0f);
+
             for (int i = 0; i < nrOfStraights && currentTrackLenght > 0; i++)
             {
-                TrackStraight straight = trackStraights[0];
-                Vector3 spawnPos = currentPos + straightRot * new Vector3(straight.lenght / 2f, 0f, 0f);
+                Vector3 spawnPos = currentPos + straightRot * rawCenter;
                 GameObject track = Instantiate(straight.trackPrefab, spawnPos, straightRot);
                 trackComponents.Add(track);
-                currentPos += straightRot * new Vector3(straight.lenght, 0f, 0f);
+
+                currentPos += straightRot * rawEnd;
                 currentTrackLenght--;
             }
 
-            if (currentTrackLenght <= 0) break;
-
-            // Keep turnCount between -1 and 1
+            //Corner
             bool turnRight;
             if (turnCount >= 1)
                 turnRight = false;
@@ -76,12 +89,11 @@ public class PCGTrainHandler : MonoBehaviour
 
             //Place CornerCheckPoint
             corners.cornerPoints = corners.cornerPoints.Append(currentPos).ToArray();
-            
 
             // Place Corner
             TrackCorner corner = trackCorners[Random.Range(0, trackCorners.Count)];
-            Vector3 rawCenter = new Vector3(corner.lenght.x / 2f, 0f, corner.lenght.z / 2f + corner.startOffset);
-            Vector3 rawEnd = new Vector3(corner.endPosition.x, 0f, corner.endPosition.z);
+            rawCenter = new Vector3(corner.lenght.x / 2f, 0f, corner.lenght.z / 2f + corner.startOffset);
+            rawEnd = new Vector3(corner.endPosition.x, 0f, corner.endPosition.z);
 
             if (turnRight)
             {
@@ -101,6 +113,8 @@ public class PCGTrainHandler : MonoBehaviour
                 currentPos += cornerRot * -rawEnd;
                 turnCount--;
             }
+
+            currentTrackLenght--;
         }
     }
 
@@ -160,18 +174,6 @@ public class PCGTrainHandler : MonoBehaviour
                 EpisodeInterrupted();
             }
         }
-
-        /*
-        Vector3[] carSpawnPoints = spawnPoints.GetSpawnPoints(spawnPointIndex, AICars.Count, carSize);
-
-        car.transform.position = carSpawnPoints[0];
-        car.transform.rotation = Quaternion.Euler(0, spawnPoints.spawnPoints[spawnPointIndex].angle, 0);
-
-        car.upcomingCornerIndex = spawnPoints.spawnPoints[spawnPointIndex].cornerID;
-
-        car.car.ResetCarState();
-        car.EndEpisode();
-        */
     }
 
     private void DestoryTrack()
@@ -182,4 +184,10 @@ public class PCGTrainHandler : MonoBehaviour
             
         }
     }
+    private bool IsSkewStraight(TrackStraight straight)
+    {
+        return !Mathf.Approximately(straight.endPosition.z, 0f)
+            || !Mathf.Approximately(straight.startOffset, 0f);
+    }   
+
 }

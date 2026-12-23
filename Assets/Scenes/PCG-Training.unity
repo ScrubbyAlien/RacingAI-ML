@@ -3839,9 +3839,11 @@ MonoBehaviour:
   - {fileID: 11400000, guid: c4024176474222e41a476eb2e5bc99d2, type: 2}
   trackStraights:
   - {fileID: 11400000, guid: ac94aa4b0b72576479732ebc8823d1c0, type: 2}
+  - {fileID: 11400000, guid: dd75ed0d2ffc0e944a1255c9beca32cd, type: 2}
+  - {fileID: 11400000, guid: e80843da8efa18c4692b64b05c2f1b99, type: 2}
   trackStart: {fileID: 308359445}
   MaxStraightsInARow: 15
-  trackLenght: 300
+  trackLenght: 500
 --- !u!1 &1229707058
 GameObject:
   m_ObjectHideFlags: 0

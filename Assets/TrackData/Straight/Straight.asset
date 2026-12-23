@@ -13,5 +13,6 @@ MonoBehaviour:
   m_Name: Straight
   m_EditorClassIdentifier: Assembly-CSharp::Straight
   trackPrefab: {fileID: 2513696203548531310, guid: 6c1c45eb14093374f92c9747818fcf9a, type: 3}
-  startRotation: {x: 0, y: 0, z: 0}
   lenght: 20
+  endPosition: {x: 20, y: 0, z: 0}
+  startOffset: 0

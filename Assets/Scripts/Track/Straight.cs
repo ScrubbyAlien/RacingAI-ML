@@ -4,4 +4,6 @@ using UnityEngine;
 public class TrackStraight : Track
 {
     public float lenght;
+    public Vector3 endPosition;
+    public float startOffset;
 }
