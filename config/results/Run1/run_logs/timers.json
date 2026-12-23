@@ -1,0 +1,47 @@
+{
+    "name": "root",
+    "metadata": {
+        "timer_format_version": "0.1.0",
+        "start_time_seconds": "1797977516",
+        "python_version": "3.10.12 | packaged by Anaconda, Inc. | (main, Jul  5 2023, 19:01:18) [MSC v.1916 64 bit (AMD64)]",
+        "command_line_arguments": "C:\\Users\\Moltas\\miniconda3\\envs\\mlagents\\Scripts\\mlagents-learn car_config.yaml --env=AllBuilds\\RacingAI\\RacingAI-ML.exe --run-id=Run1 --no-graphics --num-envs=1",
+        "mlagents_version": "1.1.0",
+        "mlagents_envs_version": "1.1.0",
+        "communication_protocol_version": "1.5.0",
+        "pytorch_version": "2.2.2+cu121",
+        "numpy_version": "1.23.5",
+        "end_time_seconds": "1797977520"
+    },
+    "total": 3.850488499999983,
+    "count": 1,
+    "self": 0.009748899999976857,
+    "children": {
+        "run_training.setup": {
+            "total": 0.1875976000000037,
+            "count": 1,
+            "self": 0.1875976000000037
+        },
+        "TrainerController.start_learning": {
+            "total": 3.6531420000000026,
+            "count": 1,
+            "self": 0.00052230000005693,
+            "children": {
+                "TrainerController._reset_env": {
+                    "total": 3.652606999999989,
+                    "count": 1,
+                    "self": 3.652606999999989
+                },
+                "trainer_threads": {
+                    "total": 1.599999961854337e-06,
+                    "count": 1,
+                    "self": 1.599999961854337e-06
+                },
+                "TrainerController._save_models": {
+                    "total": 1.1099999994712562e-05,
+                    "count": 1,
+                    "self": 1.1099999994712562e-05
+                }
+            }
+        }
+    }
+}

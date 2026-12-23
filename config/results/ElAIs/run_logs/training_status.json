@@ -1,0 +1,65 @@
+{
+    "DriverAgent": {
+        "checkpoints": [
+            {
+                "steps": 8499855,
+                "file_path": "results\\ElAIs\\DriverAgent\\DriverAgent-8499855.onnx",
+                "reward": 296.7123785018921,
+                "creation_time": 1797988514.9686267,
+                "auxillary_file_paths": [
+                    "results\\ElAIs\\DriverAgent\\DriverAgent-8499855.pt"
+                ]
+            },
+            {
+                "steps": 8999951,
+                "file_path": "results\\ElAIs\\DriverAgent\\DriverAgent-8999951.onnx",
+                "reward": 264.78997629880905,
+                "creation_time": 1797989021.854122,
+                "auxillary_file_paths": [
+                    "results\\ElAIs\\DriverAgent\\DriverAgent-8999951.pt"
+                ]
+            },
+            {
+                "steps": 9499904,
+                "file_path": "results\\ElAIs\\DriverAgent\\DriverAgent-9499904.onnx",
+                "reward": 364.5212337176005,
+                "creation_time": 1797989528.5378935,
+                "auxillary_file_paths": [
+                    "results\\ElAIs\\DriverAgent\\DriverAgent-9499904.pt"
+                ]
+            },
+            {
+                "steps": 9999913,
+                "file_path": "results\\ElAIs\\DriverAgent\\DriverAgent-9999913.onnx",
+                "reward": 561.1658176481724,
+                "creation_time": 1797990033.6192741,
+                "auxillary_file_paths": [
+                    "results\\ElAIs\\DriverAgent\\DriverAgent-9999913.pt"
+                ]
+            },
+            {
+                "steps": 10000169,
+                "file_path": "results\\ElAIs\\DriverAgent\\DriverAgent-10000169.onnx",
+                "reward": 561.1658176481724,
+                "creation_time": 1797990033.9036162,
+                "auxillary_file_paths": [
+                    "results\\ElAIs\\DriverAgent\\DriverAgent-10000169.pt"
+                ]
+            }
+        ],
+        "final_checkpoint": {
+            "steps": 10000169,
+            "file_path": "results\\ElAIs\\DriverAgent.onnx",
+            "reward": 561.1658176481724,
+            "creation_time": 1797990033.9036162,
+            "auxillary_file_paths": [
+                "results\\ElAIs\\DriverAgent\\DriverAgent-10000169.pt"
+            ]
+        }
+    },
+    "metadata": {
+        "stats_format_version": "0.3.0",
+        "mlagents_version": "1.1.0",
+        "torch_version": "2.2.2+cu121"
+    }
+}
