@@ -51,9 +51,16 @@ public class PCGTrainHandler : MonoBehaviour
         {
 
             // Only allow skew straights when heading straight from the start (turnCount == 0)
-            List<TrackStraight> allowedStraights = (turnCount == 0)
-                ? trackStraights
-                : trackStraights.Where(s => !IsSkewStraight(s)).ToList();
+            List<TrackStraight> allowedStraights;
+
+            if (turnCount == 0)
+            {
+                allowedStraights = trackStraights;
+            }
+            else
+            {
+                allowedStraights = trackStraights.Where(s => !IsSkewStraight(s)).ToList();
+            }
 
             if (allowedStraights.Count == 0)
                 allowedStraights = trackStraights;
@@ -127,7 +134,8 @@ public class PCGTrainHandler : MonoBehaviour
         for (int i = 0; i < AICars.Count; i++)
         {
             AICars[i].transform.position = carSpawnPoints[i];
-            AICars[i].transform.rotation = Quaternion.Euler(0, spawnPoints.spawnPoints[spawnPointIndex].angle, 0);
+            int randomRotation = Random.Range(0, 380);
+            AICars[i].transform.rotation = Quaternion.Euler(0, randomRotation, 0);
 
             AICars[i].upcomingCornerIndex = spawnPoints.spawnPoints[spawnPointIndex].cornerID;
 
