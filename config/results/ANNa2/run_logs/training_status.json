@@ -2,58 +2,58 @@
     "DriverAgent": {
         "checkpoints": [
             {
-                "steps": 8499862,
-                "file_path": "results\\ANNa2\\DriverAgent\\DriverAgent-8499862.onnx",
-                "reward": 47.037199793891475,
-                "creation_time": 1798210990.6973317,
+                "steps": 13499773,
+                "file_path": "results\\ANNa2\\DriverAgent\\DriverAgent-13499773.onnx",
+                "reward": 94.67660151015629,
+                "creation_time": 1798237652.7098222,
                 "auxillary_file_paths": [
-                    "results\\ANNa2\\DriverAgent\\DriverAgent-8499862.pt"
+                    "results\\ANNa2\\DriverAgent\\DriverAgent-13499773.pt"
                 ]
             },
             {
-                "steps": 8999999,
-                "file_path": "results\\ANNa2\\DriverAgent\\DriverAgent-8999999.onnx",
+                "steps": 13999947,
+                "file_path": "results\\ANNa2\\DriverAgent\\DriverAgent-13999947.onnx",
+                "reward": 45.74014017798684,
+                "creation_time": 1798238148.745406,
+                "auxillary_file_paths": [
+                    "results\\ANNa2\\DriverAgent\\DriverAgent-13999947.pt"
+                ]
+            },
+            {
+                "steps": 14499862,
+                "file_path": "results\\ANNa2\\DriverAgent\\DriverAgent-14499862.onnx",
                 "reward": null,
-                "creation_time": 1798211495.2253878,
+                "creation_time": 1798238652.8503642,
                 "auxillary_file_paths": [
-                    "results\\ANNa2\\DriverAgent\\DriverAgent-8999999.pt"
+                    "results\\ANNa2\\DriverAgent\\DriverAgent-14499862.pt"
                 ]
             },
             {
-                "steps": 9499883,
-                "file_path": "results\\ANNa2\\DriverAgent\\DriverAgent-9499883.onnx",
-                "reward": 34.3963828669353,
-                "creation_time": 1798211993.4127452,
+                "steps": 14999982,
+                "file_path": "results\\ANNa2\\DriverAgent\\DriverAgent-14999982.onnx",
+                "reward": 118.7352998659692,
+                "creation_time": 1798239154.408036,
                 "auxillary_file_paths": [
-                    "results\\ANNa2\\DriverAgent\\DriverAgent-9499883.pt"
+                    "results\\ANNa2\\DriverAgent\\DriverAgent-14999982.pt"
                 ]
             },
             {
-                "steps": 9999804,
-                "file_path": "results\\ANNa2\\DriverAgent\\DriverAgent-9999804.onnx",
-                "reward": 57.69290308247913,
-                "creation_time": 1798212497.616734,
+                "steps": 15000238,
+                "file_path": "results\\ANNa2\\DriverAgent\\DriverAgent-15000238.onnx",
+                "reward": 118.7352998659692,
+                "creation_time": 1798239154.505021,
                 "auxillary_file_paths": [
-                    "results\\ANNa2\\DriverAgent\\DriverAgent-9999804.pt"
-                ]
-            },
-            {
-                "steps": 10001596,
-                "file_path": "results\\ANNa2\\DriverAgent\\DriverAgent-10001596.onnx",
-                "reward": 57.69290308247913,
-                "creation_time": 1798212497.9924705,
-                "auxillary_file_paths": [
-                    "results\\ANNa2\\DriverAgent\\DriverAgent-10001596.pt"
+                    "results\\ANNa2\\DriverAgent\\DriverAgent-15000238.pt"
                 ]
             }
         ],
         "final_checkpoint": {
-            "steps": 10001596,
+            "steps": 15000238,
             "file_path": "results\\ANNa2\\DriverAgent.onnx",
-            "reward": 57.69290308247913,
-            "creation_time": 1798212497.9924705,
+            "reward": 118.7352998659692,
+            "creation_time": 1798239154.505021,
             "auxillary_file_paths": [
-                "results\\ANNa2\\DriverAgent\\DriverAgent-10001596.pt"
+                "results\\ANNa2\\DriverAgent\\DriverAgent-15000238.pt"
             ]
         }
     },
