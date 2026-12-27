@@ -2,58 +2,58 @@
     "DriverAgent": {
         "checkpoints": [
             {
-                "steps": 13499773,
-                "file_path": "results\\ANNa2\\DriverAgent\\DriverAgent-13499773.onnx",
-                "reward": 94.67660151015629,
-                "creation_time": 1798237652.7098222,
+                "steps": 28499938,
+                "file_path": "results\\ANNa2\\DriverAgent\\DriverAgent-28499938.onnx",
+                "reward": 27.785610043867067,
+                "creation_time": 1798317424.355794,
                 "auxillary_file_paths": [
-                    "results\\ANNa2\\DriverAgent\\DriverAgent-13499773.pt"
+                    "results\\ANNa2\\DriverAgent\\DriverAgent-28499938.pt"
                 ]
             },
             {
-                "steps": 13999947,
-                "file_path": "results\\ANNa2\\DriverAgent\\DriverAgent-13999947.onnx",
-                "reward": 45.74014017798684,
-                "creation_time": 1798238148.745406,
+                "steps": 28999947,
+                "file_path": "results\\ANNa2\\DriverAgent\\DriverAgent-28999947.onnx",
+                "reward": 217.78157716447657,
+                "creation_time": 1798318236.6122212,
                 "auxillary_file_paths": [
-                    "results\\ANNa2\\DriverAgent\\DriverAgent-13999947.pt"
+                    "results\\ANNa2\\DriverAgent\\DriverAgent-28999947.pt"
                 ]
             },
             {
-                "steps": 14499862,
-                "file_path": "results\\ANNa2\\DriverAgent\\DriverAgent-14499862.onnx",
+                "steps": 29499956,
+                "file_path": "results\\ANNa2\\DriverAgent\\DriverAgent-29499956.onnx",
                 "reward": null,
-                "creation_time": 1798238652.8503642,
+                "creation_time": 1798321104.190076,
                 "auxillary_file_paths": [
-                    "results\\ANNa2\\DriverAgent\\DriverAgent-14499862.pt"
+                    "results\\ANNa2\\DriverAgent\\DriverAgent-29499956.pt"
                 ]
             },
             {
-                "steps": 14999982,
-                "file_path": "results\\ANNa2\\DriverAgent\\DriverAgent-14999982.onnx",
-                "reward": 118.7352998659692,
-                "creation_time": 1798239154.408036,
+                "steps": 29999800,
+                "file_path": "results\\ANNa2\\DriverAgent\\DriverAgent-29999800.onnx",
+                "reward": 37.47081890990111,
+                "creation_time": 1798321886.2025127,
                 "auxillary_file_paths": [
-                    "results\\ANNa2\\DriverAgent\\DriverAgent-14999982.pt"
+                    "results\\ANNa2\\DriverAgent\\DriverAgent-29999800.pt"
                 ]
             },
             {
-                "steps": 15000238,
-                "file_path": "results\\ANNa2\\DriverAgent\\DriverAgent-15000238.onnx",
-                "reward": 118.7352998659692,
-                "creation_time": 1798239154.505021,
+                "steps": 30002104,
+                "file_path": "results\\ANNa2\\DriverAgent\\DriverAgent-30002104.onnx",
+                "reward": 37.47081890990111,
+                "creation_time": 1798321886.7052238,
                 "auxillary_file_paths": [
-                    "results\\ANNa2\\DriverAgent\\DriverAgent-15000238.pt"
+                    "results\\ANNa2\\DriverAgent\\DriverAgent-30002104.pt"
                 ]
             }
         ],
         "final_checkpoint": {
-            "steps": 15000238,
+            "steps": 30002104,
             "file_path": "results\\ANNa2\\DriverAgent.onnx",
-            "reward": 118.7352998659692,
-            "creation_time": 1798239154.505021,
+            "reward": 37.47081890990111,
+            "creation_time": 1798321886.7052238,
             "auxillary_file_paths": [
-                "results\\ANNa2\\DriverAgent\\DriverAgent-15000238.pt"
+                "results\\ANNa2\\DriverAgent\\DriverAgent-30002104.pt"
             ]
         }
     },
