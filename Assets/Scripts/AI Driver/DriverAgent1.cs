@@ -141,7 +141,7 @@ public class DriverAgent1 : Agent
 
         }
         else if (collision.gameObject.CompareTag("Car")) {
-            GiveRewardConstant(-0.1f, logRewards, "collide car");
+            GiveRewardConstant(-0.2f, logRewards, "collide car");
         }
     }
 
@@ -176,9 +176,6 @@ public class DriverAgent1 : Agent
             takingCorner = false;
         }
 
-        //Penalty always, hopefully forces the ai to always strive to drive the right way.
-        AddReward(-0.0005f);
-
         GiveRewards();
     }
 
@@ -199,6 +196,16 @@ public class DriverAgent1 : Agent
         if (scrubbingWall) {
             GiveRewardConstant(-0.1f, logRewards, "scrubbing wall");
             scrubbingWall = false;
+        }
+
+        //If the car is facing away from the upcomming corner gives negative reward.
+        Vector3 diretion = (upcommingCornerPos - transform.position).normalized;
+
+        float dotProduct = Vector3.Dot(transform.forward, diretion);
+
+        if(dotProduct < 0.2f)
+        {
+            GiveRewardConstant(-0.01f, logRewards, "facingCorner");
         }
         
     }

@@ -168,14 +168,14 @@ public class PCGTrainHandler : MonoBehaviour
 
     public void ResetMePlease(DriverAgent1 car)
     {
-
+        
         if (!carCrashed.Contains(car))
         {
             carCrashed.Add(car);
 
             Debug.Log(carCrashed.Count);
 
-            if(carCrashed.Count > AICars.Count / 2)
+            if(carCrashed.Count > AICars.Count / 1.5f)
             {
                 carCrashed.Clear();
                 ResetCars();
