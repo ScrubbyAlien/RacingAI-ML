@@ -68,6 +68,7 @@ MonoBehaviour:
   maxWheelRotation: 30
   leftWheel: {fileID: 3550085804503885798}
   rightWheel: {fileID: 6571576356141501702}
+  turnStrength: 0
 --- !u!65 &3767647483657044003
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -163,13 +164,14 @@ MonoBehaviour:
     maxStep: 0
   hasUpgradedFromAgentParameters: 1
   MaxStep: 500000
-  manualControl: 0
   logRewards: 0
   carCamera: {fileID: 1697911576130228488}
   corners: {fileID: 0}
   car: {fileID: 7446464990974525798}
   rb: {fileID: 1003549356945620842}
   upcomingCornerIndex: 0
+  trainHandler: {fileID: 0}
+  pCGTrainHandler: {fileID: 0}
 --- !u!114 &-2998942768806911458
 MonoBehaviour:
   m_ObjectHideFlags: 0
