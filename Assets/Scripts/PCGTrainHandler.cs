@@ -168,7 +168,7 @@ public class PCGTrainHandler : MonoBehaviour
 
     public void ResetMePlease(DriverAgent1 car)
     {
-        
+        /*
         if (!carCrashed.Contains(car))
         {
             carCrashed.Add(car);
@@ -182,6 +182,7 @@ public class PCGTrainHandler : MonoBehaviour
                 EpisodeInterrupted();
             }
         }
+        */
     }
 
     private void DestoryTrack()
