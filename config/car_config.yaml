@@ -13,16 +13,16 @@ behaviors:
     network_settings:
       normalize: true
       hidden_units: 128
-      num_layers: 3
+      num_layers: 2
       vis_encode_type: simple
     reward_signals:
       extrinsic:
         gamma: 0.99
         strength: 1.0
-	gail:
-	stengh: 0.5
-	demo_path: Assets\demos
+      gail:
+        strength: 0.5
+        demo_path: C:\RacingAI-ML\Assets\demos
     keep_checkpoints: 5
-    max_steps: 50000000
+    max_steps: 10000000
     time_horizon: 256
     summary_freq: 200000

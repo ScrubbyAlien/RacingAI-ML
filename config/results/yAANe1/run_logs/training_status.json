@@ -1,0 +1,56 @@
+{
+    "metadata": {
+        "stats_format_version": "0.3.0",
+        "mlagents_version": "1.1.0",
+        "torch_version": "2.2.2+cu121"
+    },
+    "DriverAgent": {
+        "checkpoints": [
+            {
+                "steps": 0,
+                "file_path": "results\\yAANe1\\DriverAgent\\DriverAgent-0.onnx",
+                "reward": null,
+                "creation_time": 1798578416.401809,
+                "auxillary_file_paths": [
+                    "results\\yAANe1\\DriverAgent\\DriverAgent-0.pt"
+                ]
+            },
+            {
+                "steps": 499976,
+                "file_path": "results\\yAANe1\\DriverAgent\\DriverAgent-499976.onnx",
+                "reward": null,
+                "creation_time": 1798579384.552243,
+                "auxillary_file_paths": [
+                    "results\\yAANe1\\DriverAgent\\DriverAgent-499976.pt"
+                ]
+            },
+            {
+                "steps": 999944,
+                "file_path": "results\\yAANe1\\DriverAgent\\DriverAgent-999944.onnx",
+                "reward": -48.30610103858635,
+                "creation_time": 1798580065.6099606,
+                "auxillary_file_paths": [
+                    "results\\yAANe1\\DriverAgent\\DriverAgent-999944.pt"
+                ]
+            },
+            {
+                "steps": 1000200,
+                "file_path": "results\\yAANe1\\DriverAgent\\DriverAgent-1000200.onnx",
+                "reward": -48.30610103858635,
+                "creation_time": 1798580065.729072,
+                "auxillary_file_paths": [
+                    "results\\yAANe1\\DriverAgent\\DriverAgent-1000200.pt"
+                ]
+            }
+        ],
+        "final_checkpoint": {
+            "steps": 1000200,
+            "file_path": "results\\yAANe1\\DriverAgent.onnx",
+            "reward": -48.30610103858635,
+            "creation_time": 1798580065.729072,
+            "auxillary_file_paths": [
+                "results\\yAANe1\\DriverAgent\\DriverAgent-1000200.pt"
+            ]
+        }
+    }
+}
