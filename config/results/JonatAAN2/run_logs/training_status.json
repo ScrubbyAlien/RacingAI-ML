@@ -1,0 +1,65 @@
+{
+    "DriverAgent": {
+        "checkpoints": [
+            {
+                "steps": 8499848,
+                "file_path": "results\\JonatAAN2\\DriverAgent\\DriverAgent-8499848.onnx",
+                "reward": 53.33739985153079,
+                "creation_time": 1798655538.802229,
+                "auxillary_file_paths": [
+                    "results\\JonatAAN2\\DriverAgent\\DriverAgent-8499848.pt"
+                ]
+            },
+            {
+                "steps": 8999860,
+                "file_path": "results\\JonatAAN2\\DriverAgent\\DriverAgent-8999860.onnx",
+                "reward": -207.15921700000763,
+                "creation_time": 1798656139.9761436,
+                "auxillary_file_paths": [
+                    "results\\JonatAAN2\\DriverAgent\\DriverAgent-8999860.pt"
+                ]
+            },
+            {
+                "steps": 9499752,
+                "file_path": "results\\JonatAAN2\\DriverAgent\\DriverAgent-9499752.onnx",
+                "reward": null,
+                "creation_time": 1798656734.3141654,
+                "auxillary_file_paths": [
+                    "results\\JonatAAN2\\DriverAgent\\DriverAgent-9499752.pt"
+                ]
+            },
+            {
+                "steps": 9999912,
+                "file_path": "results\\JonatAAN2\\DriverAgent\\DriverAgent-9999912.onnx",
+                "reward": null,
+                "creation_time": 1798657335.6011279,
+                "auxillary_file_paths": [
+                    "results\\JonatAAN2\\DriverAgent\\DriverAgent-9999912.pt"
+                ]
+            },
+            {
+                "steps": 10000680,
+                "file_path": "results\\JonatAAN2\\DriverAgent\\DriverAgent-10000680.onnx",
+                "reward": null,
+                "creation_time": 1798657335.7590418,
+                "auxillary_file_paths": [
+                    "results\\JonatAAN2\\DriverAgent\\DriverAgent-10000680.pt"
+                ]
+            }
+        ],
+        "final_checkpoint": {
+            "steps": 10000680,
+            "file_path": "results\\JonatAAN2\\DriverAgent.onnx",
+            "reward": null,
+            "creation_time": 1798657335.7590418,
+            "auxillary_file_paths": [
+                "results\\JonatAAN2\\DriverAgent\\DriverAgent-10000680.pt"
+            ]
+        }
+    },
+    "metadata": {
+        "stats_format_version": "0.3.0",
+        "mlagents_version": "1.1.0",
+        "torch_version": "2.2.2+cu121"
+    }
+}

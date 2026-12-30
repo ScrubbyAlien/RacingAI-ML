@@ -24,7 +24,9 @@ public class TrainHandler : MonoBehaviour
     {
         spawnPointIndex = spawnPoints.GetSpawnPoint();
 
-        Vector3[] carSpawnPoints = spawnPoints.GetSpawnPoints(spawnPointIndex, AICars.Count, carSize);
+        int carsCount = AICars.Count > 0 ? AICars.Count : AICars2.Count;
+
+        Vector3[] carSpawnPoints = spawnPoints.GetSpawnPoints(spawnPointIndex, carsCount, carSize);
 
         for(int i = 0; i < AICars.Count; i++)
         {
