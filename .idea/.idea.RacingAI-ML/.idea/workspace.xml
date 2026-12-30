@@ -4,14 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="c74c961d-8b9b-4305-aa04-34091ee6e6a3" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/.idea.RacingAI-ML/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.RacingAI-ML/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/ML-Agents/Timers/NewRaceScene_timers.json" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/ML-Agents/Timers/NewRaceScene_timers.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/ML-Agents/Timers/Race_timers.json" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/ML-Agents/Timers/Race_timers.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/AI Driver/DriverAgent1.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/AI Driver/DriverAgent1.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/TrainHandler.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/TrainHandler.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ProjectSettings/EditorBuildSettings.asset" beforeDir="false" afterPath="$PROJECT_DIR$/ProjectSettings/EditorBuildSettings.asset" afterDir="false" />
-    </list>
+    <list default="true" id="c74c961d-8b9b-4305-aa04-34091ee6e6a3" name="Changes" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -141,7 +134,7 @@
       <workItem from="1797426170483" duration="8119000" />
       <workItem from="1797498647388" duration="6770000" />
       <workItem from="1798474759239" duration="2655000" />
-      <workItem from="1798639300680" duration="1395000" />
+      <workItem from="1798639300680" duration="2130000" />
     </task>
     <servers />
   </component>
