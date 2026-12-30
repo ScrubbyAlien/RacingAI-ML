@@ -2423,7 +2423,7 @@ MonoBehaviour:
   - {fileID: 149989969}
   spawnPoints: {fileID: 132232828}
   corners: {fileID: 1946677571}
-  trainLenght: 80
+  trainLenght: 90
   carSize: 2.5
 --- !u!1 &1946677569
 GameObject:
