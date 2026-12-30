@@ -50,7 +50,7 @@ public class DriverAgent1 : Agent
     }
 
     //Inputs here
-    public override void CollectObservations(VectorSensor sensor) {;
+    public override void CollectObservations(VectorSensor sensor) {
         Vector3 localVelocity = transform.InverseTransformDirection(rb.linearVelocity);
         sensor.AddObservation(localVelocity);
 
