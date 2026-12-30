@@ -119,7 +119,7 @@ public class DriverAgent2 : Agent
 
     private void OnCollisionEnter(Collision collision) {
         if (collision.gameObject.CompareTag("Barrier")) {
-            GiveRewardConstant(-1, logRewards, "collide wall");
+            GiveRewardConstant(-3, logRewards, "collide wall");
             passedCornersWithoutMistake = 0;
 
             if(trainHandler != null)
@@ -135,7 +135,7 @@ public class DriverAgent2 : Agent
 
         }
         else if (collision.gameObject.CompareTag("Car")) {
-            GiveRewardConstant(-0.2f, logRewards, "collide car");
+            GiveRewardConstant(-0.5f, logRewards, "collide car");
         }
     }
 
@@ -197,9 +197,9 @@ public class DriverAgent2 : Agent
 
         float dotProduct = Vector3.Dot(transform.forward, diretion);
 
-        if(dotProduct < 0.2f)
+        if(dotProduct < -0.1f)
         {
-            GiveRewardConstant(-0.01f, logRewards, "facingCorner");
+            GiveRewardConstant(dotProduct, logRewards, "facingCorner");
         }
         
     }
