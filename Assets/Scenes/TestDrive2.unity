@@ -569,6 +569,87 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 10, y: 1.312, z: 1.23}
   m_Center: {x: 4.9999847, y: 0.656, z: 0.61501527}
+--- !u!1 &440085845
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 440085847}
+  - component: {fileID: 440085846}
+  m_Layer: 0
+  m_Name: SpawnPoints
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &440085846
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 440085845}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 992482dbd3ca82a48a4bbb45c5c2beac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpawnPoints
+  spawnPoints:
+  - pos1: {x: 1.9934812, y: 0, z: -49.936543}
+    pos2: {x: 8.601479, y: 0, z: 57.019882}
+    cornerID: 0
+    angle: 0
+  - pos1: {x: 15.949754, y: 0, z: 60.721004}
+    pos2: {x: 148.86635, y: 0, z: 69.044624}
+    cornerID: 1
+    angle: 90
+  - pos1: {x: 300.00284, y: 0, z: 56.98527}
+    pos2: {x: 307.89053, y: 0, z: -35.891163}
+    cornerID: 4
+    angle: 180
+  - pos1: {x: 300.80527, y: 0, z: -169.64899}
+    pos2: {x: 307.43408, y: 0, z: -307.08728}
+    cornerID: 4
+    angle: 180
+  - pos1: {x: 20.127934, y: 0, z: -99.75304}
+    pos2: {x: 98.3918, y: 0, z: -105.44374}
+    cornerID: 9
+    angle: 270
+  - pos1: {x: 1.4640032, y: 0, z: -214.34052}
+    pos2: {x: 8.08486, y: 0, z: -109.61144}
+    cornerID: 10
+    angle: 180
+  - pos1: {x: -41.392998, y: 0, z: -224.62408}
+    pos2: {x: -47.93163, y: 0, z: -155.71739}
+    cornerID: 11
+    angle: 0
+  - pos1: {x: -230.15015, y: 0, z: -138.26761}
+    pos2: {x: -54.331985, y: 0, z: -145.13705}
+    cornerID: 12
+    angle: 270
+  - pos1: {x: -133.13489, y: 0, z: 115.86627}
+    pos2: {x: -126.291954, y: 0, z: -47.872242}
+    cornerID: 17
+    angle: 180
+--- !u!4 &440085847
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 440085845}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 39.14407, y: 0.02272, z: 63.22032}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &701360932
 GameObject:
   m_ObjectHideFlags: 0
@@ -889,13 +970,33 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 8740376917315467215, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
+      propertyPath: MaxStep
+      value: 500000
+      objectReference: {fileID: 0}
+    - target: {fileID: 8740376917315467215, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
+      propertyPath: corners
+      value: 
+      objectReference: {fileID: 1946677571}
+    - target: {fileID: 8740376917315467215, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
+      propertyPath: logRewards
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8740376917315467215, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
+      propertyPath: manualControl
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 335418688055608054, guid: 54857d8592c68124eba8fdaa845b7434, type: 3}
+      propertyPath: Record
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 335418688055608054, guid: 54857d8592c68124eba8fdaa845b7434, type: 3}
       propertyPath: NumStepsToRecord
       value: 50000
       objectReference: {fileID: 0}
     - target: {fileID: 335418688055608054, guid: 54857d8592c68124eba8fdaa845b7434, type: 3}
       propertyPath: DemonstrationName
-      value: samuel2
+      value: moltas3
       objectReference: {fileID: 0}
     - target: {fileID: 335418688055608054, guid: 54857d8592c68124eba8fdaa845b7434, type: 3}
       propertyPath: DemonstrationDirectory
@@ -905,42 +1006,10 @@ PrefabInstance:
       propertyPath: corners
       value: 
       objectReference: {fileID: 1946677571}
-    - target: {fileID: 6373993095926894877, guid: 54857d8592c68124eba8fdaa845b7434, type: 3}
-      propertyPath: m_Model
+    - target: {fileID: 1269341763195368161, guid: 54857d8592c68124eba8fdaa845b7434, type: 3}
+      propertyPath: trainHandler
       value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 6373993095926894877, guid: 54857d8592c68124eba8fdaa845b7434, type: 3}
-      propertyPath: m_BehaviorType
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6373993095926894877, guid: 54857d8592c68124eba8fdaa845b7434, type: 3}
-      propertyPath: 'm_BrainParameters.VectorActionSize.Array.data[0]'
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 6373993095926894877, guid: 54857d8592c68124eba8fdaa845b7434, type: 3}
-      propertyPath: 'm_BrainParameters.VectorActionSize.Array.data[1]'
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 6373993095926894877, guid: 54857d8592c68124eba8fdaa845b7434, type: 3}
-      propertyPath: 'm_BrainParameters.VectorActionSize.Array.data[2]'
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 6373993095926894877, guid: 54857d8592c68124eba8fdaa845b7434, type: 3}
-      propertyPath: 'm_BrainParameters.m_ActionSpec.BranchSizes.Array.data[0]'
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 6373993095926894877, guid: 54857d8592c68124eba8fdaa845b7434, type: 3}
-      propertyPath: 'm_BrainParameters.m_ActionSpec.BranchSizes.Array.data[1]'
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 6373993095926894877, guid: 54857d8592c68124eba8fdaa845b7434, type: 3}
-      propertyPath: 'm_BrainParameters.m_ActionSpec.BranchSizes.Array.data[2]'
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 8108165959532315079, guid: 54857d8592c68124eba8fdaa845b7434, type: 3}
-      propertyPath: m_Name
-      value: AICar2
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 1561953191}
     - target: {fileID: 2500202612685954528, guid: 54857d8592c68124eba8fdaa845b7434, type: 3}
       propertyPath: m_LocalPosition.x
       value: 4.3492527
@@ -981,31 +1050,62 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 335418688055608054, guid: 54857d8592c68124eba8fdaa845b7434, type: 3}
-      propertyPath: Record
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8740376917315467215, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
-      propertyPath: MaxStep
-      value: 500000
-      objectReference: {fileID: 0}
-    - target: {fileID: 8740376917315467215, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
-      propertyPath: corners
+    - target: {fileID: 6373993095926894877, guid: 54857d8592c68124eba8fdaa845b7434, type: 3}
+      propertyPath: m_Model
       value: 
-      objectReference: {fileID: 1946677571}
-    - target: {fileID: 8740376917315467215, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
-      propertyPath: logRewards
-      value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 8740376917315467215, guid: e9a9820886ec9f941875b0062482feb6, type: 3}
-      propertyPath: manualControl
+    - target: {fileID: 6373993095926894877, guid: 54857d8592c68124eba8fdaa845b7434, type: 3}
+      propertyPath: m_BehaviorType
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6373993095926894877, guid: 54857d8592c68124eba8fdaa845b7434, type: 3}
+      propertyPath: 'm_BrainParameters.VectorActionSize.Array.data[0]'
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6373993095926894877, guid: 54857d8592c68124eba8fdaa845b7434, type: 3}
+      propertyPath: 'm_BrainParameters.VectorActionSize.Array.data[1]'
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6373993095926894877, guid: 54857d8592c68124eba8fdaa845b7434, type: 3}
+      propertyPath: 'm_BrainParameters.VectorActionSize.Array.data[2]'
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6373993095926894877, guid: 54857d8592c68124eba8fdaa845b7434, type: 3}
+      propertyPath: 'm_BrainParameters.m_ActionSpec.BranchSizes.Array.data[0]'
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6373993095926894877, guid: 54857d8592c68124eba8fdaa845b7434, type: 3}
+      propertyPath: 'm_BrainParameters.m_ActionSpec.BranchSizes.Array.data[1]'
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6373993095926894877, guid: 54857d8592c68124eba8fdaa845b7434, type: 3}
+      propertyPath: 'm_BrainParameters.m_ActionSpec.BranchSizes.Array.data[2]'
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7304423948526775459, guid: 54857d8592c68124eba8fdaa845b7434, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8108165959532315079, guid: 54857d8592c68124eba8fdaa845b7434, type: 3}
+      propertyPath: m_Name
+      value: AICar2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 54857d8592c68124eba8fdaa845b7434, type: 3}
+--- !u!114 &1350038047 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1269341763195368161, guid: 54857d8592c68124eba8fdaa845b7434, type: 3}
+  m_PrefabInstance: {fileID: 1350038046}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a154c2e8b857d1549aa62a7b3f45e52b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DriverAgent2
 --- !u!1 &1561953189
 GameObject:
   m_ObjectHideFlags: 0
@@ -1015,6 +1115,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1561953190}
+  - component: {fileID: 1561953191}
   m_Layer: 0
   m_Name: TrainHandler
   m_TagString: Untagged
@@ -1037,6 +1138,25 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1561953191
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1561953189}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 735bc3b28484c4e418b66e71cb65c47f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TrainHandler
+  AICars: []
+  AICars2:
+  - {fileID: 1350038047}
+  spawnPoints: {fileID: 440085846}
+  corners: {fileID: 1946677571}
+  trainLenght: 50
+  carSize: 2.5
 --- !u!1 &1946677569
 GameObject:
   m_ObjectHideFlags: 0
@@ -134078,4 +134198,5 @@ SceneRoots:
   - {fileID: 1070552838}
   - {fileID: 1561953190}
   - {fileID: 1946677570}
+  - {fileID: 440085847}
   - {fileID: 1350038046}

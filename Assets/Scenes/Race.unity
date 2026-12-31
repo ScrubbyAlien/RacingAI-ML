@@ -1966,7 +1966,7 @@ PrefabInstance:
     - target: {fileID: 6373993095926894877, guid: 54857d8592c68124eba8fdaa845b7434, type: 3}
       propertyPath: m_Model
       value: 
-      objectReference: {fileID: 5022602860645237092, guid: bfc41c4387165e74892b4c9029f7651b, type: 3}
+      objectReference: {fileID: 5022602860645237092, guid: 1321b84a7d53c5d49b8180b600b97e84, type: 3}
     - target: {fileID: 7304423948526775459, guid: 54857d8592c68124eba8fdaa845b7434, type: 3}
       propertyPath: m_IsActive
       value: 1
