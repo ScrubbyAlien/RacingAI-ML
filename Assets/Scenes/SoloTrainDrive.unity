@@ -668,7 +668,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 335418688055608054, guid: c3610cc69ccffd24eb2da3f14bd0e7f3, type: 3}
       propertyPath: DemonstrationName
-      value: 
+      value: samuel
       objectReference: {fileID: 0}
     - target: {fileID: 335418688055608054, guid: c3610cc69ccffd24eb2da3f14bd0e7f3, type: 3}
       propertyPath: DemonstrationDirectory
