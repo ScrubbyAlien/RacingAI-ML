@@ -1,11 +1,13 @@
 using NUnit.Framework;
 using System.Collections.Generic;
+using Unity.MLAgents;
 using UnityEngine;
 
 public class TrainHandler : MonoBehaviour
 {
     [SerializeField] private List<DriverAgent1> AICars;
     [SerializeField] private List<DriverAgent2> AICars2;
+    [SerializeField] public  List<DriverAgent3> AICars3; 
     [SerializeField] private SpawnPoints spawnPoints;
     [SerializeField] private Corners corners;
     //private List<DriverAgent1> agents;
@@ -24,7 +26,7 @@ public class TrainHandler : MonoBehaviour
     {
         spawnPointIndex = spawnPoints.GetSpawnPoint();
 
-        int carsCount = AICars.Count > 0 ? AICars.Count : AICars2.Count;
+        int carsCount = 8;
 
         Vector3[] carSpawnPoints = spawnPoints.GetSpawnPoints(spawnPointIndex, carsCount, carSize);
 
@@ -46,6 +48,19 @@ public class TrainHandler : MonoBehaviour
             AICars2[i].upcomingCornerIndex = spawnPoints.spawnPoints[spawnPointIndex].cornerID;
                   
             AICars2[i].car.ResetCarState();
+        }
+
+        for (int i = 0; i < AICars3.Count; i++)
+        {
+            if (AICars3[i] != null)
+            {
+                AICars3[i].transform.position = carSpawnPoints[i];
+                AICars3[i].transform.rotation = Quaternion.Euler(0, spawnPoints.spawnPoints[spawnPointIndex].angle, 0);
+
+                AICars3[i].upcomingCornerIndex = spawnPoints.spawnPoints[spawnPointIndex].cornerID;
+
+                AICars3[i].car.ResetCarState();
+            } 
         }
     }
 
@@ -71,10 +86,18 @@ public class TrainHandler : MonoBehaviour
         {
             AICars2[i].EpisodeInterrupted();
         }
+
+        for (int i = 0; i < AICars3.Count; i++)
+        {
+            if(AICars3[i] != null)
+            {
+                AICars3[i].EpisodeInterrupted();
+            }
+        }
     }
 
     public void ResetMePlease(DriverAgent1 car) {
-        int carsCount = AICars.Count > 0 ? AICars.Count : AICars2.Count;
+        int carsCount = 8;
         Vector3[] carSpawnPoints = spawnPoints.GetSpawnPoints(spawnPointIndex, carsCount, carSize);
 
         car.transform.position = carSpawnPoints[0];
